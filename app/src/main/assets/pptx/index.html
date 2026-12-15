@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #stage {
+      background: #000;
+      overflow: hidden;
+      position: relative;
+    }
+    #viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #stage * {
+      box-sizing: border-box;
+    }
+    #message {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: #9FC4D8;
+      background: #000;
+      font-family: sans-serif;
+      font-size: 18px;
+      line-height: 1.4;
+      padding: 32px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div id="viewport"><div id="stage"></div></div>
+<div id="message"></div>
+<script type="module">
+  import { PptxViewer, RECOMMENDED_ZIP_LIMITS } from './pptx-renderer.js';
+
+  const stage = document.getElementById('stage');
+  const message = document.getElementById('message');
+  const bridge = window.AdoroBridge || null;
+
+  let viewer = null;
+  let slideCount = 0;
+  let pendingIndex = 0;
+  let ready = false;
+
+  const params = new URLSearchParams(window.location.search);
+  const initialSlide = parseInt(params.get('slide') || '0', 10);
+  if (!Number.isNaN(initialSlide)) pendingIndex = initialSlide;
+
+  function reportError(err) {
+    const text = (err && (err.message || String(err))) || 'Error desconocido';
+    console.error('Adoro PPTX error: ' + text);
+    message.textContent = 'No se pudo mostrar la presentación: ' + text;
+    message.style.display = 'flex';
+    if (bridge) bridge.onError(text);
+  }
+
+  function fitStage() {
+    if (!viewer || !slideCount) return;
+    const aspect = viewer.slideWidth / viewer.slideHeight;
+    const availW = window.innerWidth;
+    const availH = window.innerHeight;
+    let w = availW;
+    let h = w / aspect;
+    if (h > availH) {
+      h = availH;
+      w = h * aspect;
+    }
+    stage.style.width = Math.max(1, Math.floor(w)) + 'px';
+    stage.style.height = Math.max(1, Math.floor(h)) + 'px';
+    window.scrollTo(0, 0);
+  }
+
+  async function showSlide(index) {
+    pendingIndex = index;
+    if (!viewer || !ready) return;
+    const target = Math.max(0, Math.min(index, slideCount - 1));
+    try {
+      await viewer.goToSlide(target);
+      if (bridge) {
+        const dpr = window.devicePixelRatio || 1;
+        const r = stage.getBoundingClientRect();
+        bridge.onSlide(target, r.left * dpr, r.top * dpr, r.width * dpr, r.height * dpr);
+      }
+    } catch (e) {
+      reportError(e);
+    }
+  }
+
+  window.adoroShowSlide = showSlide;
+
+  async function load() {
+    const fileUrl = params.get('file') || '/pptx-file/presentation.pptx';
+    const response = await fetch(fileUrl);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const buffer = await response.arrayBuffer();
+
+    // El visor necesita un contenedor con tamaño real al abrir el archivo.
+    stage.style.width = Math.max(1, window.innerWidth) + 'px';
+    stage.style.height = Math.max(1, window.innerHeight) + 'px';
+
+    viewer = await PptxViewer.open(buffer, stage, {
+      renderMode: 'slide',
+      fitMode: 'contain',
+      externalMedia: 'block',
+      pdfjs: false,
+      zipLimits: RECOMMENDED_ZIP_LIMITS,
+      onSlideError: (_index, error) => reportError(error)
+    });
+
+    slideCount = viewer.slideCount;
+    fitStage();
+    ready = true;
+    await showSlide(pendingIndex);
+    if (bridge) bridge.onLoaded(slideCount);
+  }
+
+  window.addEventListener('resize', () => {
+    fitStage();
+    showSlide(pendingIndex);
+  });
+
+  window.addEventListener('error', (event) => reportError(event.error || event.message));
+  window.addEventListener('unhandledrejection', (event) => reportError(event.reason));
+
+  load().catch(reportError);
+
+  setTimeout(() => {
+    if (!ready) reportError(new Error('Tiempo de espera agotado al renderizar el PPTX'));
+  }, 30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Adoro</string>
+    <string name="role_presenter">Presentador</string>
+    <string name="role_remote">Remoto</string>
+    <string name="tab_songs">Canciones</string>
+    <string name="tab_content">Contenido</string>
+    <string name="action_next">Siguiente</string>
+    <string name="action_previous">Anterior</string>
+    <string name="action_chorus">Coro</string>
+    <string name="action_black">Negro</string>
+    <string name="action_background">Fondo</string>
+    <string name="action_connect">Conectar</string>
+    <string name="action_disconnect">Desconectar</string>
+    <string name="search_hint">Buscar canción</string>
+    <string name="add_song">Nueva canción</string>
+    <string name="edit_song">Editar canción</string>
+    <string name="export_catalog">Exportar catálogo</string>
+    <string name="import_catalog">Importar catálogo</string>
+    <string name="settings">Ajustes</string>
+</resources>

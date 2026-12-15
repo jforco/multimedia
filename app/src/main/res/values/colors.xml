@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="celeste">#29ABE2</color>
+    <color name="celeste_dark">#1677B8</color>
+    <color name="celeste_light">#7FCBF0</color>
+    <color name="fondo">#08131C</color>
+    <color name="texto">#E9F6FD</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="negro">#FF000000</color>
+</resources>

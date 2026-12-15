@@ -1,0 +1,3611 @@
+{
+    "version":  1,
+    "factoryRevision":  1,
+    "songs":  [
+                  {
+                      "id":  "default-001",
+                      "number":  "001",
+                      "title":  "Te Alabare",
+                      "stanzas":  [
+                                      [
+                                          "Eres tú la única razón",
+                                          "De mi Adoración Oh Jesús",
+                                          "Eres tú la esperanza que",
+                                          "Anhelé tener Oh Jesús"
+                                      ],
+                                      [
+                                          "Confié en ti, me has ayudado",
+                                          "Tu salvación me has regalado",
+                                          "Hoy hay gozo en mi corazón",
+                                          "Con mi canto te alabare"
+                                      ],
+                                      [
+                                          "En todo tiempo te alabare",
+                                          "En todo tiempo te alabare"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Te Alabare, te glorificare",
+                                     "Te alabare, mi buen Jesús"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-002",
+                      "number":  "002",
+                      "title":  "Bueno Es Alabar",
+                      "stanzas":  [
+                                      [
+                                          "Bueno es alabar Oh Señor, tu nombre",
+                                          "Darte gloria, honra y honor por siempre",
+                                          "Bueno es alabarte Jesús",
+                                          "Y Gozarme en tu poder."
+                                      ],
+                                      [
+                                          "Porque grande eres tu",
+                                          "Grandes son tus obras",
+                                          "Porque grande eres tu",
+                                          "Grande es tu amor, grande es tu gloria."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-003",
+                      "number":  "003",
+                      "title":  "Tu Fidelidad",
+                      "stanzas":  [
+                                      [
+                                          "Tu fidelidad, es grande",
+                                          "Tu fidelidad, incomparable es",
+                                          "Nadie como tú, bendito Dios"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Grande es, tu fidelidad"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-004",
+                      "number":  "004",
+                      "title":  "Te Pido La Paz",
+                      "stanzas":  [
+                                      [
+                                          "Ayúdame a mirar con tus ojos",
+                                          "Yo quiero sentir con tu corazón",
+                                          "No quiero vivir mas siendo insensible",
+                                          "Tanta necesidad por Jesucristo"
+                                      ],
+                                      [
+                                          "Te pido la paz para mi ciudad",
+                                          "Te pido perdón por mi ciudad",
+                                          "Ahora me humillo y busco tu rostro",
+                                          "¿A quien iré, Señor, sino a ti?"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-005",
+                      "number":  "005",
+                      "title":  "Hay Una Fuente",
+                      "stanzas":  [
+                                      [
+                                          "Hay una fuente en mí, que está brotando,",
+                                          "Que está fluyendo, Dentro de mí"
+                                      ],
+                                      [
+                                          "Es un río de alabanza y de adoración",
+                                          "Dirigido hacia ti Señor Jesús, recíbelo"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-006",
+                      "number":  "006",
+                      "title":  "A La Batalla",
+                      "stanzas":  [
+                                      [
+                                          "A la batalla Jesús nos llama",
+                                          "Va con nosotros el capitán"
+                                      ],
+                                      [
+                                          "Con Jesús yo iré, peleare la batalla",
+                                          "Si Jesús al frente va, ganare la batalla",
+                                          "Batalla no es batalla si no viene la prueba",
+                                          "Si no viene la prueba batalla no es batalla"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Marchemos pues a combatir",
+                                     "A los ejércitos de Satán"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-007",
+                      "number":  "007",
+                      "title":  "No Hay Saludo Más Bonito",
+                      "stanzas":  [
+                                      [
+                                          "Dios te bendiga, Dios te bendiga,",
+                                          "Dios te bendiga mi hermano."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "No hay saludo más bonito",
+                                     "Que el saludo de un cristiano",
+                                     "Se da la mano y se dice",
+                                     "“Dios te bendiga mi hermano”"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-008",
+                      "number":  "008",
+                      "title":  "Hay Momentos Que",
+                      "stanzas":  [
+                                      [
+                                          "Hay momentos que no deberían terminar",
+                                          "Hay segundos que tendrían que ser eternidad",
+                                          "Cuando tu espíritu, Señor, se toca con el mío",
+                                          "Y mi corazón estalla en adoración."
+                                      ],
+                                      [
+                                          "Te amo mi Señor, se acaban las palabras",
+                                          "Solo me queda mi alma para cantarte",
+                                          "Te adoro mi Señor no hay nada alrededor",
+                                          "Solo estamos tu y yo"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-009",
+                      "number":  "009",
+                      "title":  "Tu Nombre Levantare",
+                      "stanzas":  [
+                                      [
+                                          "Tu nombre levantaré, me deleito en adorarte",
+                                          "Te agradezco que en mi vida estés",
+                                          "Que vinieras a salvarme"
+                                      ],
+                                      [
+                                          "Dejaste el trono para mostrarnos la luz",
+                                          "De tu trono a la cruz, y mis deudas pagar",
+                                          "De la cruz a morir, de la muerte a tu trono",
+                                          "Tu nombre levantare."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-010",
+                      "number":  "010",
+                      "title":  "Dios Esta Aquí",
+                      "stanzas":  [
+                                      [
+                                          "Dios está aquí, aleluya,",
+                                          "Tan cierto como el aire que respiro,",
+                                          "Tan cierto como la mañana se levanta,",
+                                          "Tan cierto como yo te hablo y me puedes oír."
+                                      ],
+                                      [
+                                          "Dios está en mi......",
+                                          "Dios está en ti........"
+                                      ],
+                                      [
+                                          "Lo puedes tener a tu lado en este mismo instante",
+                                          "Lo puedes sentir muy dentro de tu corazón."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-011",
+                      "number":  "011",
+                      "title":  "De Gloria En Gloria",
+                      "stanzas":  [
+                                      [
+                                          "De gloria en gloria te veo",
+                                          "Cuando más te conozco, quiero saber más de ti",
+                                          "Mi Dios cuan buen alfarero",
+                                          "Quebrántame, transfórmame",
+                                          "Moldéame a tu imagen, Señor"
+                                      ],
+                                      [
+                                          "Quiero ser mas como tu",
+                                          "Ver la vida como tu",
+                                          "Saturarme de tu espíritu",
+                                          "Y reflejar al mundo tu amor"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-012",
+                      "number":  "012",
+                      "title":  "Tu Amor Por Mí",
+                      "stanzas":  [
+                                      [
+                                          "Es por eso que te alabo, es por eso que te sirvo,",
+                                          "es por eso que te doy todo mi amor."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Tu amor por mí es más dulce que la miel",
+                                     "y tu misericordia es nueva cada día."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-013",
+                      "number":  "013",
+                      "title":  "Quiero Derramar Mi Corazón",
+                      "stanzas":  [
+                                      [
+                                          "Quiero derramar mi corazón",
+                                          "Delante de ti hoy quiero estar",
+                                          "Levantar mis manos para alabarte",
+                                          "Y adorarte a ti, mi creador"
+                                      ],
+                                      [
+                                          "Tú eres Jesús mi Dios mi rey",
+                                          "Soy una muestra de tu amor",
+                                          "un nuevo ser para alabarte",
+                                          "Y adorarte a ti mi creador"
+                                      ],
+                                      [
+                                          "Aleluya, aleluya, aleluya",
+                                          "gloria a Jesús, él es mi rey",
+                                          "Aleluya"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-014",
+                      "number":  "014",
+                      "title":  "Amarte Solo A Ti",
+                      "stanzas":  [
+                                      [
+                                          "Y no mirar atrás."
+                                      ],
+                                      [
+                                          "Seguir tu caminar, Señor,",
+                                          "Seguir sin desmayar, Señor",
+                                          "Postrarme ante tu altar, Señor",
+                                          "Y no mirar Atrás."
+                                      ],
+                                      [
+                                          "Seguirte solo a ti...",
+                                          "Servirte solo a ti..."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Amarte Solo a ti, Señor."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-015",
+                      "number":  "015",
+                      "title":  "Cambia Señor",
+                      "stanzas":  [
+                                      [
+                                          "Cambia Señor, cambia mi vida",
+                                          "Limpia Señor, mi corazón",
+                                          "Sana Señor, hoy mis heridas",
+                                          "Mi espíritu y todo mi ser."
+                                      ],
+                                      [
+                                          "Cuando me he encontrado solo, tú has sido",
+                                          "Mi unico consuelo de amor",
+                                          "Es por eso que ahora, te pido",
+                                          "Tú cambies mi vida, con tu poder."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-016",
+                      "number":  "016",
+                      "title":  "Te Amo Jehová (salmos 18:1-2)",
+                      "stanzas":  [
+                                      [
+                                          "Te amo, Jehová, fortaleza mía",
+                                          "Roca mía, castillo mío, mi libertador",
+                                          "Dios mío en ti confiaré.",
+                                          "Mi escudo eres tú, y la fuerza de mi salvación"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-017",
+                      "number":  "017",
+                      "title":  "Renuévame Señor Jesús",
+                      "stanzas":  [
+                                      [
+                                          "Renuévame Señor Jesús,",
+                                          "Ya no quiero ser igual",
+                                          "Renuévame Señor Jesús",
+                                          "Pon en mi tu corazón."
+                                      ],
+                                      [
+                                          "Porque todo lo que hay dentro de mi",
+                                          "Necesita ser cambiado oh Señor",
+                                          "Porque todo lo que hay dentro de mi corazón",
+                                          "Necesita más de ti."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-018",
+                      "number":  "018",
+                      "title":  "Que Maravilla Es",
+                      "stanzas":  [
+                                      [
+                                          "Que maravilla es tener una familia",
+                                          "Una familia en Cristo Jesús",
+                                          "Una familia unida, una familia real",
+                                          "una familia que ama, una familia celestial"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-019",
+                      "number":  "019",
+                      "title":  "Oh Que Contento Estoy",
+                      "stanzas":  [
+                                      [
+                                          "Oh que contento estoy.",
+                                          "Jesús viene en las nubes, con mi hermano yo me voy"
+                                      ],
+                                      [
+                                          "Que bueno es cantar, cuando hay gratitud,",
+                                          "Estaré encantado alegre por toda la eternidad."
+                                      ],
+                                      [
+                                          "Para mí el vivir es Cristo",
+                                          "Crucificado con él yo estoy",
+                                          "Ya no vivo yo, Cristo vive en mi",
+                                          "Para mí el vivir es él."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-020",
+                      "number":  "020",
+                      "title":  "Dos Caminos Hay",
+                      "stanzas":  [
+                                      [
+                                          "Dos caminos, mi querido hermano",
+                                          "Uno lleva a la vida y otro lleva a la vida."
+                                      ],
+                                      [
+                                          "Así dice Jehová: He aquí yo pongo delante de vosotros",
+                                          "Camino de vida, Camino de muerte"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-021",
+                      "number":  "021",
+                      "title":  "Salmo 25:1-2",
+                      "stanzas":  [
+                                      [
+                                          "A ti, oh Jehová, levantare mi alma.",
+                                          "Dios mío, en ti confió; no sea yo avergonzado",
+                                          "No se alegren de mí mis enemigos"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-022",
+                      "number":  "022",
+                      "title":  "Mi Pensamiento",
+                      "stanzas":  [
+                                      [
+                                          "Mi pensamiento eres tú."
+                                      ],
+                                      [
+                                          "Porque tú me has dado la vida,",
+                                          "Porque tú me has dado el existir",
+                                          "Porque tú me has dado cariño",
+                                          "Me has dado amor."
+                                      ],
+                                      [
+                                          "Toda mi vida eres tú Señor...",
+                                          "Mi esperanza eres tú Señor..."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Mi pensamiento eres tú, Señor"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-023",
+                      "number":  "023",
+                      "title":  "Tengo Gozo",
+                      "stanzas":  [
+                                      [
+                                          "En mi alma.",
+                                          "Tengo paz como una fuente.",
+                                          "En mi alma.",
+                                          "Tengo amor como el mar.",
+                                          "En mi alma."
+                                      ],
+                                      [
+                                          "Tengo gozo como un río",
+                                          "Tengo paz como una fuente",
+                                          "Tengo amor como el mar",
+                                          "En mi alma."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Tengo gozo como un río."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-024",
+                      "number":  "024",
+                      "title":  "Salmo 91:1-2",
+                      "stanzas":  [
+                                      [
+                                          "El que habita al abrigo del altísimo.",
+                                          "Morara bajo la sombra del Omnipotente y descansara."
+                                      ],
+                                      [
+                                          "Y Castillo mío."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Diré yo a Jehová: Esperanza, mía"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-025",
+                      "number":  "025",
+                      "title":  "Jehová Es Mi Pastor",
+                      "stanzas":  [
+                                      [
+                                          "Jehová es mi pastor, nada me faltara",
+                                          "En lugares delicados él me pastoreara"
+                                      ],
+                                      [
+                                          "Yo creo en Jesucristo para llegar al cielo",
+                                          "Por la fe que yo tengo por el gozo que siento"
+                                      ],
+                                      [
+                                          "Yo quiero orar por ti con todo el corazón",
+                                          "Para que seas feliz para que seas mejor"
+                                      ],
+                                      [
+                                          "Padre nuestro que estas aquí en mi corazón",
+                                          "No te alejes de mí aunque sea pecador"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "ALELUYA"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-026",
+                      "number":  "026",
+                      "title":  "Sembrare La Simiente Preciosa",
+                      "stanzas":  [
+                                      [
+                                          "Sembrare la simiente preciosa",
+                                          "Del glorioso evangelio de amor",
+                                          "Sembrare, Sembrare mientras vivas",
+                                          "Dejare el resultado al Señor"
+                                      ],
+                                      [
+                                          "Sembrare, Sembrare, mientras viva, simiente de amor",
+                                          "Segare, Segare, al hallarme en la casa de Dios"
+                                      ],
+                                      [
+                                          "Sembrare en corazones sensibles",
+                                          "La doctrina de Dios del perdón",
+                                          "Sembrare, Sembrare mientras vivas",
+                                          "Dejare el resultado al Señor"
+                                      ],
+                                      [
+                                          "Sembrare en corazones de mármol",
+                                          "La bendita palabra de Dios",
+                                          "Sembrare, Sembrare mientras vivas",
+                                          "Dejare el resultado al Señor"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-027",
+                      "number":  "027",
+                      "title":  "Bellas Palabras De Vida",
+                      "stanzas":  [
+                                      [
+                                          "Bellas palabras de vida son las de Cristo Jesús.",
+                                          "Ellas alientan mi vida; dan fortaleza y luz",
+                                          "Bellas palabras de Vida resplandecen en mi ser"
+                                      ],
+                                      [
+                                          "Bellas palabras que nunca en mi vida",
+                                          "Había escuchado hasta hoy"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-028",
+                      "number":  "028",
+                      "title":  "Voy A Seguir Cantando",
+                      "stanzas":  [
+                                      [
+                                          "Voy a seguir cantando",
+                                          "Hasta que venga el rey",
+                                          "Voy a seguir cantando al Señor"
+                                      ],
+                                      [
+                                          "Tus manos Señor, extiende a tu pueblo",
+                                          "Tus manos Señor, de amor y Santidad"
+                                      ],
+                                      [
+                                          "Voy a seguir orando...",
+                                          "Voy a seguir predicando...",
+                                          "Voy a seguir trabajando..."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-029",
+                      "number":  "029",
+                      "title":  "Con Mis Labios Y Mi Vida",
+                      "stanzas":  [
+                                      [
+                                          "Con mis labios y mi vida",
+                                          "Te alabo, Señor; te alabo, Señor",
+                                          "Con mis labios y mi vida",
+                                          "Te alabo bendito Jesús"
+                                      ],
+                                      [
+                                          "Porque tú has sido"
+                                      ],
+                                      [
+                                          "Precioso para mí",
+                                          "Te alabo bendito Jesús"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Te alabo Señor"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-030",
+                      "number":  "030",
+                      "title":  "Pon Aceite A Mí Lampara",
+                      "stanzas":  [
+                                      [
+                                          "Pon aceite a mi lámpara Señor",
+                                          "Que yo quiero servirte con amor",
+                                          "Pon aceite a mi lámpara Señor"
+                                      ],
+                                      [
+                                          "Señor Jesús; tú eres mi vida",
+                                          "Señor Jesús, tú eres mi amor",
+                                          "Salvaste mi alma perdida,",
+                                          "Por eso te alabo con el corazón",
+                                          "Con el corazón, con el corazón"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-031",
+                      "number":  "031",
+                      "title":  "Que Bonito Es",
+                      "stanzas":  [
+                                      [
+                                          "Que bonito es cantar al Señor",
+                                          "Con todas las fuerzas de mi corazón"
+                                      ],
+                                      [
+                                          "Hermano, vamos a alabarle",
+                                          "Que bonito es cantar al Señor",
+                                          "Que bonito es cantar al Señor"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-032",
+                      "number":  "032",
+                      "title":  "Yo No Sé A Que Tú Viniste",
+                      "stanzas":  [
+                                      [
+                                          "Yo no sé a que tu viniste;",
+                                          "Yo vine a alabar a Dios.",
+                                          "Aleluya, Aleluya.",
+                                          "Yo vine, yo vine a alabar a Dios"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-033",
+                      "number":  "033",
+                      "title":  "Yo Tengo Gozo",
+                      "stanzas":  [
+                                      [
+                                          "Yo tengo gozo, gozo, en mi corazón",
+                                          "En mi corazón, en mi corazón",
+                                          "Yo tengo gozo, gozo, en mi corazón",
+                                          "Gloria sea a Dios"
+                                      ],
+                                      [
+                                          "Yo tengo paz, paz...",
+                                          "Yo tengo alegría, alegría...",
+                                          "Yo tengo gozo, paz y alegría"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-034",
+                      "number":  "034",
+                      "title":  "Vazo Nuevo",
+                      "stanzas":  [
+                                      [
+                                          "Yo quiero ser, Señor amado,",
+                                          "Como un vaso en las manos del alfarero",
+                                          "Quebranta mi vida, y hazla de nuevo",
+                                          "Yo quiero ser, yo quiero ser, un vaso nuevo."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-035",
+                      "number":  "035",
+                      "title":  "Que Los Dichos De Mi Boca",
+                      "stanzas":  [
+                                      [
+                                          "Que los dichos de mi boca",
+                                          "Y la meditación de mi corazón",
+                                          "Sean gratos delante de ti, oh Señor"
+                                      ],
+                                      [
+                                          "Que los dichos de mi boca",
+                                          "Y la meditación de mi corazón",
+                                          "Sean gratos delante de ti, oh Señor"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-036",
+                      "number":  "036",
+                      "title":  "Busca Primero",
+                      "stanzas":  [
+                                      [
+                                          "Busca primero el reino de Dios",
+                                          "Y su perfecta justicia",
+                                          "Y lo demás añadido será",
+                                          "Alelu-aleluya"
+                                      ],
+                                      [
+                                          "No solo de pan el hombre vivirá",
+                                          "Sino de toda palabra",
+                                          "Que sale de la boca de Dios",
+                                          "Alelu-aleluya"
+                                      ],
+                                      [
+                                          "“Yo soy el camino, la vida y  la verdad”",
+                                          "Así lo dice Jesús",
+                                          "“Solo al padre se llega por mí”",
+                                          "Alelu-aleluya"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-037",
+                      "number":  "037",
+                      "title":  "Yo Le Alabo",
+                      "stanzas":  [
+                                      [
+                                          "Yo le alabo de corazón,",
+                                          "Yo le alabo con mi voz"
+                                      ],
+                                      [
+                                          "Y si me falta la voz, yo le alabo con las manos",
+                                          "Y si me faltan las manos, yo le alabo con los pies",
+                                          "Y si me faltan los pies, yo le alabo con mi vida",
+                                          "Y si me falta la vida, es que ya me fui con él."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-038",
+                      "number":  "038",
+                      "title":  "Querido Pastor",
+                      "stanzas":  [
+                                      [
+                                          "Por este amor que siento yo",
+                                          "Hacia mi pastor de la grey de Dios",
+                                          "Quiero que sigas con amor",
+                                          "Trabajando sin cesar"
+                                      ],
+                                      [
+                                          "Visitas por aquí, visitas por allá",
+                                          "Problemas por aquí, problemas por allá"
+                                      ],
+                                      [
+                                          "Adelante querido pastor",
+                                          "El trabajo es duro pastor",
+                                          "Felicidades querido pastor"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "El gran mensaje que das",
+                                     "De gozo y de paz"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-039",
+                      "number":  "039",
+                      "title":  "He Decidido Seguir A Cristo",
+                      "stanzas":  [
+                                      [
+                                          "No vuelvo atrás.",
+                                          "La cruz delante y el mundo atrás.",
+                                          "No vuelvo atrás.",
+                                          "El rey de gloria me ha transformado.",
+                                          "No vuelvo atrás.",
+                                          "Aunque otros vuelvan yo sigo a Cristo",
+                                          "No vuelvo atrás."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "He decidido seguir a Cristo."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-040",
+                      "number":  "040",
+                      "title":  "Alabad A Jehová",
+                      "stanzas":  [
+                                      [
+                                          "Alabad a Jehová, naciones todas,",
+                                          "Pueblos todos, alabadle.",
+                                          "Porque ha engrandecido,",
+                                          "Sobre nosotros su misericordia",
+                                          "Y la verdad de Jehová,",
+                                          "Es  para siempre, aleluya, Amen."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-041",
+                      "number":  "041",
+                      "title":  "Rey De Reyes",
+                      "stanzas":  [
+                                      [
+                                          "Rey de Reyes; Señor de Señores;",
+                                          "¡Gloria, aleluya!",
+                                          "Cristo; Príncipe de paz;",
+                                          "¡Gloria, aleluya!"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-042",
+                      "number":  "042",
+                      "title":  "Animo Hermano",
+                      "stanzas":  [
+                                      [
+                                          "Sí en aflicciones tu vida esta",
+                                          "Y los problemas te hacen flaquear",
+                                          "Hay un poder que te ofrece su amor",
+                                          "Es Jesucristo mi Salvador"
+                                      ],
+                                      [
+                                          "Ánimo hermano miremos a Cristo",
+                                          "No desmayemos confiemos en él",
+                                          "Quiere ayudarnos dispuesto él esta",
+                                          "Para dar ánimo al que desmaya"
+                                      ],
+                                      [
+                                          "Si te es difícil a ti continuar",
+                                          "Busca mas fuerzas de arriba vendrá",
+                                          "No desmayes que pago tendrá",
+                                          "El que persiste sin desmayar"
+                                      ],
+                                      [
+                                          "Poco es el tiempo que hemos de estar",
+                                          "En este mundo de vanidad",
+                                          "Viene de arriba él lo prometió",
+                                          "Para llevarnos al nuevo hogar."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-043",
+                      "number":  "043",
+                      "title":  "Celebrad A Cristo",
+                      "stanzas":  [
+                                      [
+                                          "Resucitó, resucitó, y El vive para siempre",
+                                          "Resucitó, resucitó,",
+                                          "Vamos a celebrar, hey",
+                                          "Resucitó, el Señor."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Celebrad a Cristo, celebrad"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-044",
+                      "number":  "044",
+                      "title":  "Quiero Que Mi Corazón",
+                      "stanzas":  [
+                                      [
+                                          "Sea un templo de ti Señor",
+                                          "Y por siempre seas tú",
+                                          "Mi fiel consolador."
+                                      ],
+                                      [
+                                          "Alzo mis manos te alabo Señor",
+                                          "Alzo mis manos te alabo Jesús",
+                                          "Quiero hacer siempre tu voluntad",
+                                          "Quiero hacer siempre tu voluntad."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Quiero que mi corazón"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-045",
+                      "number":  "045",
+                      "title":  "Mirad Cual Amor",
+                      "stanzas":  [
+                                      [
+                                          "Para ser llamados hijos de Dios",
+                                          "Para ser llamados hijos de Dios"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Mirad Cual amor nos ha dado el padre",
+                                     "Al hacernos hijos de Dios."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-046",
+                      "number":  "046",
+                      "title":  "Quiero Alabarte",
+                      "stanzas":  [
+                                      [
+                                          "Quiero alabarte mas y más aun",
+                                          "Buscar tu voluntad, tu gracia conocer.",
+                                          "Quiero alabarte."
+                                      ],
+                                      [
+                                          "Las aves del cielo cantan para ti",
+                                          "Las bestias del campo reflejan tu poder",
+                                          "Quiero yo cantar, quiero levantar mis manos a ti."
+                                      ],
+                                      [
+                                          "Quiero amarte...",
+                                          "Quiero servirte..."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Quiero alabarte mas y más aun,"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-047",
+                      "number":  "047",
+                      "title":  "Grandes Cosas Ha Hecho Dios",
+                      "stanzas":  [
+                                      [
+                                          "Grandes Cosas ha hecho Dios",
+                                          "Todas son bellas para mí."
+                                      ],
+                                      [
+                                          "Maravilloso es sentir amor,",
+                                          "Amor, amor, como me ama Dios."
+                                      ],
+                                      [
+                                          "Es el fruto de este amor",
+                                          "Que nos ha reunido aquí",
+                                          "Alabemos al Señor",
+                                          "Con todo el corazón."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-048",
+                      "number":  "048",
+                      "title":  "Mira Lo Que Hizo Mi Señor",
+                      "stanzas":  [
+                                      [
+                                          "Caminando por la senda voy.",
+                                          "De pruebas en pruebas, victoria tras victoria.",
+                                          "Caminando por la senda voy."
+                                      ],
+                                      [
+                                          "El enemigo ya vencido esta.",
+                                          "Jesús lo venció muriendo en la cruz.",
+                                          "El enemigo ya vencido esta"
+                                      ],
+                                      [
+                                          "Las cadenas rotas ya están",
+                                          "Jesus las rompió, cuando el resucitó,",
+                                          "Las cadenas rotas ya están."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Mira lo que hizo mi Señor.",
+                                     "Me levanto y me liberto",
+                                     "Mira lo que hizo mi Señor"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-049",
+                      "number":  "049",
+                      "title":  "Jesús Yo Te Amo",
+                      "stanzas":  [
+                                      [
+                                          "Jesús yo te amo a ti.",
+                                          "Porque tu me has salvado,",
+                                          "Porque tu me has sanado,",
+                                          "Jesús yo te amo a ti."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Jesús yo te amo, Jesús yo te amo,"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-050",
+                      "number":  "050",
+                      "title":  "Quiero Levantar Mis Manos",
+                      "stanzas":  [
+                                      [
+                                          "Quiero levantar mis manos, quiero levantar mi voz",
+                                          "Ofreciendo a ti mi vida en santidad y amor,",
+                                          "Padre sólo a ti te ofrezco mi vida y mi corazón,",
+                                          "Y me postro en tu presencia, en adoración."
+                                      ],
+                                      [
+                                          "Hijo de Dios, recibe hoy, toda la gloria"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "La honra y honor"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-051",
+                      "number":  "051",
+                      "title":  "Muchos Son",
+                      "stanzas":  [
+                                      [
+                                          "Mas tú, Jehová, eres escudo mío",
+                                          "Mi gloria y él que levanta mi cabeza."
+                                      ],
+                                      [
+                                          "Con mi voz yo clame a Jehová,",
+                                          "De su monte santo él me respondió."
+                                      ],
+                                      [
+                                          "Yo me acosté y dormí",
+                                          "Y desperté porque Jehová me sustentaba"
+                                      ],
+                                      [
+                                          "A diez millares no temeré",
+                                          "Que pusieren sitio contra mí"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Muchos son los que dicen de mí",
+                                     "Para él, no hay salvación en Dios."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-052",
+                      "number":  "052",
+                      "title":  "No Hay Dios",
+                      "stanzas":  [
+                                      [
+                                          "No es con espada, ni con ejercito",
+                                          "Mas con Tu Santo Espíritu.",
+                                          "No es con espada, ni con ejercito",
+                                          "Mas con Tu Santo Espíritu.",
+                                          "Y muchas almas se salvaran",
+                                          "Y muchas almas se salvaran",
+                                          "Y muchas almas se salvaran",
+                                          "Con Tu Santo Espíritu."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "No hay Dios tan grande como Tu,",
+                                     "No lo hay, no lo hay.",
+                                     "No hay Dios que puede hacer las obras como las que haces Tu."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-053",
+                      "number":  "053",
+                      "title":  "Hay Momentos",
+                      "stanzas":  [
+                                      [
+                                          "Que las palabras no alcanzan",
+                                          "Para decirte lo que siento",
+                                          "Querido salvador.   (Señor Jesús)"
+                                      ],
+                                      [
+                                          "Yo te agradezco",
+                                          "Por todo lo que has hecho,",
+                                          "Por todo lo que haces,",
+                                          "Y todo lo que harás."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Hay momentos"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-054",
+                      "number":  "054",
+                      "title":  "Mira Que Te Mando",
+                      "stanzas":  [
+                                      [
+                                          "Aquí se siente la presencia de Dios",
+                                          "Aquí, aquí se siente la presencia de Dios",
+                                          "Siento el fuego del Espíritu Santo",
+                                          "Siento gozo, siento paz,",
+                                          "Siento el amor que mi Dios me da"
+                                      ],
+                                      [
+                                          "Juventud Boliviana, Jesús te llama",
+                                          "A servirle, a servirle con amor",
+                                          "Él quiere ser tu ayudador",
+                                          "Amigo fiel es el Señor",
+                                          "Adelante Juventud Boliviana"
+                                      ],
+                                      [
+                                          "¿Cuántas veces, Señor, Perdonaré?",
+                                          "Yo quiero perdonar para estar cerca de ti ¿Cuántas veces, Señor, perdonare?",
+                                          "Setenta veces siete",
+                                          "Sententa veces siete, Señor, perdonare",
+                                          "Yo quiero perdonar para estar cerca de ti ¿Cuántas veces, Señor, perdonare?"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Mira que te mando que te esfuerces",
+                                     "Y que seas valiente, y que seas valiente",
+                                     "No temas ni desmayes, porque",
+                                     "Jehová tu Dios estará contigo dondequiera que vayas"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-055",
+                      "number":  "055",
+                      "title":  "Grandes Y Maravillosas",
+                      "stanzas":  [
+                                      [
+                                          "Grandes Y maravillosas son tus obras,",
+                                          "Señor Dios todo poderoso,",
+                                          "Justos y verdaderos son tus caminos,",
+                                          "Rey de los santos, Rey de los santos,",
+                                          "Rey de los santos."
+                                      ],
+                                      [
+                                          "¿Quien no temerá, oh Señor,",
+                                          "Y glorificara tu nombre? Pues solo tú,",
+                                          "Eres santo, por lo cual todas las naciones",
+                                          "Vendrán y te adoraran, y te adoraran.",
+                                          "Aleluya, amen.  Aleluya, amen."
+                                      ],
+                                      [
+                                          "Temed A Dios y dadle gloria",
+                                          "Porque su juicio ha llegado, y adorad",
+                                          "A aquel que hizo los cielos y la tierra,",
+                                          "Y el mar, y las fuentes de las aguas",
+                                          "Y las fuentes de las aguas",
+                                          "Aleluya, amen.  Aleluya, amen.",
+                                          "Aleluya, amen.  Aleluya, amen."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-056",
+                      "number":  "056",
+                      "title":  "Vine A Alabar A Dios",
+                      "stanzas":  [
+                                      [
+                                          "Vine a alabar a Dios",
+                                          "Vine a alabar su nombre, Vine a alabar a Dios.",
+                                          "El vino a mi vida en un día muy especial",
+                                          "Cambio mi corazón por un nuevo corazón",
+                                          "Y esta es la razón por la que digo que"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Vine a alabar a Dios"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-057",
+                      "number":  "057",
+                      "title":  "Dios Supremo Eres",
+                      "stanzas":  [
+                                      [
+                                          "Eres incomparable, en tu hermosura",
+                                          "Eres incomparable, en tu majestad."
+                                      ],
+                                      [
+                                          "No hay otro Dios, como Jehová",
+                                          "No hay otro Dios como el Señor.",
+                                          "No hay en el cielo, no hay en la tierra",
+                                          "No hay en el mar.",
+                                          "Dios, como el Señor."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Dios supremo eres, soberano en gloria"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-058",
+                      "number":  "058",
+                      "title":  "Gracias Porque Comprendi",
+                      "stanzas":  [
+                                      [
+                                          "Gracias porque comprendí, lo absurdo del vivir",
+                                          "Del vivir lo que no es, y cobarde al no vivir."
+                                      ],
+                                      [
+                                          "Jesús es el camino, la verdad y la vida.",
+                                          "Síguelo a Él, síguelo a Él.  Hermano."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Lo que tiene que ser una realidad en ti y en mí."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-059",
+                      "number":  "059",
+                      "title":  "Hay Victoria",
+                      "stanzas":  [
+                                      [
+                                          "Hay victoria, hay victoria,",
+                                          "Hay victoria en el nombre de Jesús.",
+                                          "Hay victoria, hay victoria,",
+                                          "Hay victoria en el nombre de Jesús."
+                                      ],
+                                      [
+                                          "No podrá el enemigo",
+                                          "Dañar a nuestras almas",
+                                          "Porque hay victoria, sí, victoria,",
+                                          "Hay victoria en el nombre de Jesús",
+                                          "Porque hay victoria, sí, victoria,",
+                                          "Hay victoria en el nombre de Jesús"
+                                      ],
+                                      [
+                                          "Si me preguntan porque estoy contento",
+                                          "Si me preguntan porque canto así"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Es porque Cristo me ha salvado con su sangre",
+                                     "Y en una nube blanca volverá por mí."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-060",
+                      "number":  "060",
+                      "title":  "Con Cristo En La Familia",
+                      "stanzas":  [
+                                      [
+                                          "Con cristo en la familia",
+                                          "Con Cristo en la familia",
+                                          "Un feliz hogar, que felicidad."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Un feliz hogar."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-061",
+                      "number":  "061",
+                      "title":  "Esta Aquí",
+                      "stanzas":  [
+                                      [
+                                          "Esta aquí, esta aquí,",
+                                          "Nos gozamos porque él esta aquí",
+                                          "Esta aquí, esta aquí,",
+                                          "Aleluya nuestro Dios esta aquí."
+                                      ],
+                                      [
+                                          "No me quedaré, no me quedaré,",
+                                          "Por Bolivia su palabra llevaré",
+                                          "No me quedaré, no me quedaré,",
+                                          "Por Bolivia su palabra llevaré."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-062",
+                      "number":  "062",
+                      "title":  "No Existe Bien Para Mí",
+                      "stanzas":  [
+                                      [
+                                          "No existe bien para mí que este fuera de ti",
+                                          "Gracias Dios mío me haces feliz.",
+                                          "Cuan dulce amor tu me diste me asombra Señor",
+                                          "y hoy quiero darte lo poco que soy"
+                                      ],
+                                      [
+                                          "Quiero sentirte en el viento, la lluvia y el sol.",
+                                          "Que cada día me muestras tu amor",
+                                          "Como la arena en el mar, las aves al cantar",
+                                          "Y la pureza de un manantial.",
+                                          "Así eres dulce Jesús cuando me das tu amor",
+                                          "Gracias Señor, gracias Señor, gracias te doy"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-063",
+                      "number":  "063",
+                      "title":  "Con Mi Dios",
+                      "stanzas":  [
+                                      [
+                                          "Con mi Dios yo asaltaré los muros",
+                                          "Con mi Dios ejércitos derribaré",
+                                          "Con mi Dios yo asaltaré los muros",
+                                          "Con mi Dios ejércitos derribaré"
+                                      ],
+                                      [
+                                          "Él adiestra mis manos para la batalla",
+                                          "Puedo tomar con mis manos el arco de bronce",
+                                          "Él es escudo, la roca mía,",
+                                          "Él es la fuerza de mi salvación",
+                                          "Mi alto refugio, mi fortaleza, Él es, mi"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-064",
+                      "number":  "064",
+                      "title":  "Que Seria De Mí",
+                      "stanzas":  [
+                                      [
+                                          "Que seria de mí si no me hubieras alcanzado,",
+                                          "donde estaría hoy sí no me hubieras perdonado.",
+                                          "Tendría un vacío en mi corazón,",
+                                          "Vagaría sin rumbo y sin dirección."
+                                      ],
+                                      [
+                                          "Sería como un pájaro herido que se muere en el suelo,",
+                                          "Sería como un siervo que brama",
+                                          "Por agua en el desierto."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Sino fuera por tu gracia y por tu amor."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-065",
+                      "number":  "065",
+                      "title":  "Gracias",
+                      "stanzas":  [
+                                      [
+                                          "Me has tomado en tus brazos,",
+                                          "Y me has dado salvación,",
+                                          "De tu amor has derramado En mi corazón.",
+                                          "No sabré agradecerte",
+                                          "Lo que has hecho por mí,",
+                                          "Solo puedo darte ahora Mi canción."
+                                      ],
+                                      [
+                                          "Gracias, gracias Señor; Gracias mi Señor Jesús."
+                                      ],
+                                      [
+                                          "En la cruz diste tu vida,",
+                                          "Entregaste todo allí,",
+                                          "vida eterna regalaste al morir.",
+                                          "Por tu sangre tengo entrada",
+                                          "ante el trono celestial,",
+                                          "puedo entrar confiadamente ante ti."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-066",
+                      "number":  "066",
+                      "title":  "Grande Y Fuerte",
+                      "stanzas":  [
+                                      [
+                                          "Jesucristo es, el Señor mi Rey,",
+                                          "En su nombre hay, hay poder para vencer."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Mi Dios es grande y fuerte, y su palabra vence.",
+                                     "Sus enemigos tiemblan, Y huyen ante él."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-067",
+                      "number":  "067",
+                      "title":  "Salmo 8",
+                      "stanzas":  [
+                                      [
+                                          "El Señor es mi fortaleza,",
+                                          "Y mi cántico de salvación."
+                                      ],
+                                      [
+                                          "De la boca de los niños Y de los que maman,",
+                                          "Fundaste la fortaleza, Aleluya, aleluya."
+                                      ],
+                                      [
+                                          "Cuando veo los cielos, La luna y las estrellas",
+                                          "Me pregunto que es el hombre, Aleluya, aleluya."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "¡Oh Jehová! Señor nuestro, Cuan grande es tu nombre",
+                                     "En toda la tierra, Aleluya, Aleluya."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-068",
+                      "number":  "068",
+                      "title":  "Libertad, Libertad",
+                      "stanzas":  [
+                                      [
+                                          "Libertad, libertad, oh que buena",
+                                          "Es aquella que da el salvador",
+                                          "Libertad a las almas perdidas",
+                                          "Libertad de la condenación."
+                                      ],
+                                      [
+                                          "Una vez era yo peregrino,",
+                                          "Cautivado en cadenas de error",
+                                          "Mi maldad me tenia cautivo",
+                                          "A una eterna y sin fin perdición.",
+                                          "libertador."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-069",
+                      "number":  "069",
+                      "title":  "Cristo Es Mi Señor",
+                      "stanzas":  [
+                                      [
+                                          "Cristo es mi Señor, no me da temor",
+                                          "Declararle al mundo entero",
+                                          "De su gran poder, en mi vida",
+                                          "Permitir que el se deje ver."
+                                      ],
+                                      [
+                                          "Cristo es mi Señor no me da temor",
+                                          "Demostrar con mis acciones",
+                                          "Que el puede reinar, en la vida",
+                                          "De cualquiera que se quiera entregar."
+                                      ],
+                                      [
+                                          "Jesucristo, no me detendré de doblar",
+                                          "Mi rodilla y mi ser ante tu majestad",
+                                          "Jesucristo, te confesaré, con mis",
+                                          "Labios declararé que tú eres Señor."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-070",
+                      "number":  "070",
+                      "title":  "Nunca Temas Querido Hermano",
+                      "stanzas":  [
+                                      [
+                                          "Pruebas siempre habran",
+                                          "Esfuérzate mi hermano."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Nunca temas querido hermano",
+                                     "Cuando vengan pruebas"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-071",
+                      "number":  "071",
+                      "title":  "Como No Decirte",
+                      "stanzas":  [
+                                      [
+                                          "como no decirte que yo te quiero,",
+                                          "como no decirte que eres mi vida,",
+                                          "Eres mi todo Jesús Nazareno."
+                                      ],
+                                      [
+                                          "Tú eres todo para mí,",
+                                          "Tú eres todo para mí",
+                                          "Tú eres todo para mí",
+                                          "Jesús amado."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Como no decirte que yo te amo,"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-072",
+                      "number":  "072",
+                      "title":  ". A Quien Iré",
+                      "stanzas":  [
+                                      [
+                                          "A quien iré, en necesidad",
+                                          "A quien iré, en busca de paz",
+                                          "Y quien podrá, mi vida saciar, De verdad."
+                                      ],
+                                      [
+                                          "Quien más tendrá, de mi compasión",
+                                          "Y entenderá, mi corazón",
+                                          "Quien cambiará mi eternidad, Sino tú Jesús."
+                                      ],
+                                      [
+                                          "Cristo, a donde más podría ir",
+                                          "Cristo, que otro lugar puede existir",
+                                          "Solo tu tienes palabras de amor",
+                                          "Camino al padre y verdad eres tú."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-073",
+                      "number":  "073",
+                      "title":  "Quiero Cantar Una Linda Canción",
+                      "stanzas":  [
+                                      [
+                                          "Quiero cantar una linda canción,",
+                                          "De un hombre que me transformo.",
+                                          "Quiero cantar una linda canción,",
+                                          "De aquel que mi vida cambió."
+                                      ],
+                                      [
+                                          "Es mi amigo Jesús, es mi amigo más fiel",
+                                          "Él es Dios, él es rey, es amor y verdad",
+                                          "Solo en él encontré esa paz que busqué",
+                                          "Solo en él encontré la felicidad."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-074",
+                      "number":  "074",
+                      "title":  "Clama A Mí",
+                      "stanzas":  [
+                                      [
+                                          "Yo te responderé"
+                                      ],
+                                      [
+                                          "En el tiempo de gozo, en el tiempo de dolor,",
+                                          "Clama a mí, dice el Señor, yo te responderé."
+                                      ],
+                                      [
+                                          "Si te sientes enfermo",
+                                          "Y no tienes sanidad",
+                                          "Clama a mí, dice el Señor.",
+                                          "Yo te responderé"
+                                      ],
+                                      [
+                                          "Si no tienes dinero",
+                                          "Y no tienes quien te dé",
+                                          "Clama a mí, dice el Señor.",
+                                          "Yo te responderé"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Clama a mí, dice el Señor."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-075",
+                      "number":  "075",
+                      "title":  "Cantare Al Señor Por Siempre",
+                      "stanzas":  [
+                                      [
+                                          "Echo a la mar los carros del faraón."
+                                      ],
+                                      [
+                                          "Mi padre es Dios, y yo le exalto,",
+                                          "Mi padre es Dios, y le exaltare."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Cantare al Señor por siempre,",
+                                     "Su diestra es todo poder.",
+                                     "Echo a la mar a quienes lo perseguían,",
+                                     "Jinete y caballo, echo a la mar."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-076",
+                      "number":  "076",
+                      "title":  "Esta Alegria Que Tengo Yo",
+                      "stanzas":  [
+                                      [
+                                          "Esta alegría que tengo yo",
+                                          "Profundizando en mi corazón",
+                                          "Nadie me lo podrá sacar",
+                                          "Porque es de mi Señor"
+                                      ],
+                                      [
+                                          "Maravilloso es El, Maravilloso es Dios",
+                                          "Maravilloso es El, Jesucristo es mi Señor"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-077",
+                      "number":  "077",
+                      "title":  "Tu Mirada",
+                      "stanzas":  [
+                                      [
+                                          "Tus ojos revelan que yo nada puedo esconder,",
+                                          "Que no soy nada sin ti, oh fiel Señor.",
+                                          "Todo lo sabes de mí, cuando miras el corazón,",
+                                          "Todo lo puedes ver, muy dentro de mí."
+                                      ],
+                                      [
+                                          "Lleva mí vida, a una sola verdad,",
+                                          "Que cuando me miras nada puedo ocultar."
+                                      ],
+                                      [
+                                          "Sé, que es tu fidelidad, Que lleva mi vida más allá",
+                                          "De lo que puedo imaginar.",
+                                          "Sé, que no puedo negar Que tu mirada puesta en mí,",
+                                          "me llena de tu paz."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-078",
+                      "number":  "078",
+                      "title":  "Es Jesús",
+                      "stanzas":  [
+                                      [
+                                          "Es Jesús, la roca fiel es Dios",
+                                          "Eterno juez es él, mi fe esta en él",
+                                          "Mi alma siempre a él le confiaré"
+                                      ],
+                                      [
+                                          "Quien nos podrá separar del amor",
+                                          "Del Señor, quien podrá,",
+                                          "Acaso aflicción, tribulación o dolor",
+                                          "Angustia o temor, quien podrá."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-079",
+                      "number":  "079",
+                      "title":  "Vamos A Alabar A Jehová",
+                      "stanzas":  [
+                                      [
+                                          "Así, así, así se alaba a Dios.",
+                                          "Con mucha alegría y gozo.",
+                                          "Así se alaba a Dios."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Vamos a alabar a Jehová con panderos y arpas.",
+                                     "En el cielo se oye lo que en la tierra se canta."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-080",
+                      "number":  "080",
+                      "title":  "Somos El Pueblo De Dios",
+                      "stanzas":  [
+                                      [
+                                          "Somos el pueblo de Dios, Somos un pueblo especial",
+                                          "Llamados para anunciar las virtudes de Aquel",
+                                          "Que nos llamó a su luz"
+                                      ],
+                                      [
+                                          "Somos el pueblo de Dios, Su sangre nos redimió",
+                                          "Y su espíritu dio para darnos poder",
+                                          "Y ser testigos de El"
+                                      ],
+                                      [
+                                          "Y llevaremos su gloria a cada pueblo y nación",
+                                          "Trayéndoles esperanza y nuevas de salvación",
+                                          "Y su amor nos impulsa",
+                                          "No nos podemos callar",
+                                          "Anunciaremos al mundo",
+                                          "de su amor y verdad"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-081",
+                      "number":  "081",
+                      "title":  "Pagaste Un Alto Precio",
+                      "stanzas":  [
+                                      [
+                                          "Ofreciste tu vida misma por mí,",
+                                          "Me consolaste cuando más necesite,",
+                                          "Como no voy a servirte, mi Señor."
+                                      ],
+                                      [
+                                          "Permíteme elevarte adoración,",
+                                          "Entregarte hoy todo mi ser,",
+                                          "Y siempre, siempre, siempre te alabaré,",
+                                          "Toda mi vida Señor te exaltaré."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Pagaste Un alto precio por mí,"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-082",
+                      "number":  "082",
+                      "title":  "Pon Aceite",
+                      "stanzas":  [
+                                      [
+                                          "Pon aceite a mi vida Señor,",
+                                          "De tu fuego en mi corazón,",
+                                          "Pon aceite a mi vida Señor,",
+                                          "Mi lámpara aviva hoy."
+                                      ],
+                                      [
+                                          "Y me gozaré, y me alegraré",
+                                          "Él me ha vestido de lino fino",
+                                          "Del gozo de su salvación.",
+                                          "Y me gozaré y me alegraré",
+                                          "Convidado he sido a las bodas",
+                                          "A mi rey pronto veré."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-083",
+                      "number":  "083",
+                      "title":  "Cuando Venga De Los Cielos",
+                      "stanzas":  [
+                                      [
+                                          "Estés vivo o estés muerto",
+                                          "Que cuenta le vas a dar."
+                                      ],
+                                      [
+                                          "Amigo, ya no peques mas",
+                                          "Jesús te dice ven a mí",
+                                          "Recuerda que es tu salvador,",
+                                          "Recuerda que él murió por ti."
+                                      ],
+                                      [
+                                          "Oh, vienen los ángeles",
+                                          "Vienen los ángeles",
+                                          "A alabar a Dios."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Cuando venga de los cielos el Señor,"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-084",
+                      "number":  "084",
+                      "title":  "Señor Eres Fiel",
+                      "stanzas":  [
+                                      [
+                                          "Gente de toda lengua y nación,",
+                                          "De generación a generación."
+                                      ],
+                                      [
+                                          "Te adoramos hoy, aleluya, aleluya,",
+                                          "Te adoramos hoy, eres Señor.",
+                                          "Eres fiel, siempre fiel,",
+                                          "Eres fiel, eres fiel."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Señor eres fiel y tu misericordia eterna"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-085",
+                      "number":  "085",
+                      "title":  "Bueno Es Alabarte",
+                      "stanzas":  [
+                                      [
+                                          "Oh Señor toma mi ser,",
+                                          "De tal manera que pueda amarte",
+                                          "Para alabarte y glorificarte, Con todo mi corazón.",
+                                          "¿Quién es el que vive? Cristo es el que vive",
+                                          "¿Quién es el que salva? Cristo es el que salva",
+                                          "¿Quién es el que sana? Cristo es el que sana.",
+                                          "¿Quién es poderoso? Cristo es poderoso."
+                                      ],
+                                      [
+                                          "Alábale, Alábale, Alábale de corazón."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Bueno es alabarte Jehová",
+                                     "Cantar salmos a tu nombre.",
+                                     "Anunciar por la mañana",
+                                     "Tu misericordia y tu fidelidad de noche.",
+                                     "Jehová, Jesús, espíritu de poder."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-086",
+                      "number":  "086",
+                      "title":  "Amémonos Hermanos",
+                      "stanzas":  [
+
+                                  ],
+                      "chorus":  [
+                                     "Amémonos hermanos de todo corazón",
+                                     "Una familia somos en nuestro padre Dios.",
+                                     "El Señor Jesucristo nos ha dejado",
+                                     "un mandamiento nuevo, primero es el Amor.",
+                                     "Primero es el amor."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-087",
+                      "number":  "087",
+                      "title":  "Hoy Es Tiempo De Compartir",
+                      "stanzas":  [
+                                      [
+                                          "Hoy es tiempo de compartir,",
+                                          "Es el día, no hay que esperar,",
+                                          "Tu y yo debemos de hablar",
+                                          "Es tiempo de actuar"
+                                      ],
+                                      [
+                                          "A Cristo, debemos levantar,",
+                                          "A Cristo, debemos de exaltar,"
+                                      ],
+                                      [
+                                          "Lo vamos a predicar, Lo vamos a proclamar.",
+                                          "Bolivia vamos a cambiar."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "En Bolivia todos tienen que saber,",
+                                     "Que Jesucristo es Dios y es rey."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-088",
+                      "number":  "088",
+                      "title":  "La Alegría",
+                      "stanzas":  [
+                                      [
+                                          "La alegría esta en el corazón",
+                                          "De aquel que conoce a Jesús",
+                                          "La verdadera paz esta en aquel",
+                                          "Que ya conoce a Jesús."
+                                      ],
+                                      [
+                                          "Los sentimientos más preciosos",
+                                          "Que viene del Señor, es el amor",
+                                          "De aquel que ya conoce a Jesús",
+                                          "Aleluya, Amen."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-089",
+                      "number":  "089",
+                      "title":  "Cristo Me Dijo",
+                      "stanzas":  [
+
+                                  ],
+                      "chorus":  [
+                                     "Cristo me dijo   Que vendría otra ves.",
+                                     "Tu y yo le estamos esperando.",
+                                     "Quien vive, es Cristo, a su nombre, es gloria",
+                                     "Alábale, alábale, alábale de corazón."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-090",
+                      "number":  "090",
+                      "title":  "Cante Al Señor",
+                      "stanzas":  [
+                                      [
+                                          "Mi Cristo, mi rey, nadie es como tú,",
+                                          "Toda mi vida quiero exaltar,",
+                                          "Las maravillas de tu amor.",
+                                          "Consuelo, refugio, torre de fuerza y poder;",
+                                          "todo mi ser, lo que yo soy,",
+                                          "Nunca cese de adorar."
+                                      ],
+                                      [
+                                          "Cante al Señor toda la creación,",
+                                          "Honra y poder, majestad sea al rey.",
+                                          "Incomparables promesas me das,",
+                                          "Señor."
+                                      ],
+                                      [
+                                          "Cante al Señor toda la creación,",
+                                          "Honra y poder, majestad sea al rey,",
+                                          "Montes caerán y el mar rugirá",
+                                          "Al sonar de tu nombre."
+                                      ],
+                                      [
+                                          "Canto con gozo al mirar tu poder,",
+                                          "Por siempre yo te amare y diré,",
+                                          "Señor."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Incomparables promesas me das,"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-091",
+                      "number":  "091",
+                      "title":  "La Casa De Dios",
+                      "stanzas":  [
+                                      [
+                                          "Mejor es un día en la casa de Dios,",
+                                          "Que mil años lejos de él.",
+                                          "Prefiero un rincón en la casa de Dios,",
+                                          "Que todo el palacio de un rey."
+                                      ],
+                                      [
+                                          "Ven conmigo a la casa de Dios,",
+                                          "Celebraremos juntos su amor,",
+                                          "Haremos fiesta en honor de aquel que nos amó.",
+                                          "Estando aquí en la casa de Dios,",
+                                          "Alegraremos su corazón,",
+                                          "Le brindaremos ofrendas de obediencia y de amor.",
+                                          "En la casa de Dios."
+                                      ],
+                                      [
+                                          "Arde mi alma, arde de amor,",
+                                          "Por aquel que me dio la vida,",
+                                          "Por eso le anhela mi corazón,",
+                                          "Anhela de su compañía."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-092",
+                      "number":  "092",
+                      "title":  "Señor Llevame A Tus Atrios",
+                      "stanzas":  [
+                                      [
+                                          "Señor llévame a tus atrios",
+                                          "Al lugar Santo,",
+                                          "Al altar de bronce",
+                                          "Señor tu rostro quiero ver."
+                                      ],
+                                      [
+                                          "Pásame en la muchedumbre",
+                                          "Por donde el sacerdote canta",
+                                          "Tengo hambre y sed de justicia",
+                                          "Y solo encuentro un lugar."
+                                      ],
+                                      [
+                                          "Llévame al lugar Santísimo,",
+                                          "Por la sangre del cordero redentor",
+                                          "Llévame al lugar santísimo,"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Tócame, límpiame, heme aquí."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-093",
+                      "number":  "093",
+                      "title":  "Yo Quiero Mas De Ti",
+                      "stanzas":  [
+                                      [
+                                          "Yo Quiero mas de ti,",
+                                          "Y habitar en tu presencia",
+                                          "Menguar, para que crezcas tu,",
+                                          "Y cada día seré mas como tu."
+                                      ],
+                                      [
+                                          "Quebranta mi corazón, Quebranta mi vida,",
+                                          "Te entrego mi voluntad a ti,",
+                                          "Todo lo que soy, Señor, Todo cuanto tengo es tuyo,"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Yo quiero menguar para que",
+                                     "crezcas tú."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-094",
+                      "number":  "094",
+                      "title":  "Sí En Aflicciones",
+                      "stanzas":  [
+                                      [
+                                          "Sí en aflicciones tu vida esta;",
+                                          "Y los problemas te hacen flaquear",
+                                          "Hay un poder que te ofrece su amor",
+                                          "Es Jesucristo mi Salvador"
+                                      ],
+                                      [
+                                          "Animo hermano, miremos a Cristo",
+                                          "No desmayemos confiemos en él",
+                                          "Quiere ayudarnos dispuesto él esta",
+                                          "Para dar animo al que desmayó"
+                                      ],
+                                      [
+                                          "Si te es difícil a ti continuar",
+                                          "Busca mas fuerzas de arriba vendrán",
+                                          "No desmayemos que pago tendrán",
+                                          "El que persiste sin desmayar."
+                                      ],
+                                      [
+                                          "Poco es el tiempo que hemos de estar",
+                                          "En este mundo de vanidad",
+                                          "Viene del cielo, él lo prometió",
+                                          "Para llevarnos al nuevo hogar."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-095",
+                      "number":  "095",
+                      "title":  "Ven, Es Hora De Adorarle",
+                      "stanzas":  [
+                                      [
+                                          "Ven, es hora de adorarle",
+                                          "Ven, abre tu corazón a él",
+                                          "Ven, ante su trono estamos",
+                                          "Ven, ante la majestad de Dios, ven."
+                                      ],
+                                      [
+                                          "Toda lengua confesara que él es Dios,",
+                                          "Las rodillas se doblarán,",
+                                          "Y un tesoro eterno tendrás en él",
+                                          "Si escoges su amor.  Él es rey."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-096",
+                      "number":  "096",
+                      "title":  "Abre Mis Ojos",
+                      "stanzas":  [
+                                      [
+                                          "Abre mis ojos oh Cristo,",
+                                          "Abre mis ojos te pido,"
+                                      ],
+                                      [
+                                          "Yo quiero verte enaltecido oh Dios,",
+                                          "Radiante en toda tu gloria,",
+                                          "Derrama hoy tu poder",
+                                          "Sobre tu pueblo, Padre Santo."
+                                      ],
+                                      [
+                                          "Santo, santo, santo.",
+                                          "Yo quiero verte."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Yo quiero verte."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-097",
+                      "number":  "097",
+                      "title":  "Por Las Luchas Y Las Pruebas",
+                      "stanzas":  [
+                                      [
+                                          "Por las luchas y las pruebas",
+                                          "La iglesia sigue caminando.",
+                                          "Siempre va adelante, sin mirar atrás."
+                                      ],
+                                      [
+                                          "Por los valles y montañas",
+                                          "La iglesia sigue caminando.",
+                                          "Siempre va adelante, sin mirar atrás."
+                                      ],
+                                      [
+                                          "¡Oh gloria! ¡Aleluya!",
+                                          "La iglesia sigue caminando.",
+                                          "Siempre va adelante, almas a salvar."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-098",
+                      "number":  "098",
+                      "title":  "Polvo De La Tierra",
+                      "stanzas":  [
+                                      [
+                                          "Polvo de la tierra soy,",
+                                          "Semejante a mi Señor,",
+                                          "Precio de su vida soy",
+                                          "Con su sangre me compro."
+                                      ],
+                                      [
+                                          "Con que yo podré pagar,",
+                                          "De su infinito amor,",
+                                          "Por eso yo le alabo a él",
+                                          "Con todo mi corazón."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-099",
+                      "number":  "099",
+                      "title":  "Seguidoras De Cristo",
+                      "stanzas":  [
+                                      [
+                                          "Amamos a Jesucristo",
+                                          "Porque su amor es eterno",
+                                          "Eterno como su nombre",
+                                          "Mi salvador amado."
+                                      ],
+                                      [
+                                          "Seguidoras de Cristo",
+                                          "Vamos por el camino",
+                                          "Soportando sufrimiento",
+                                          "Llevando su fiel palabra."
+                                      ],
+                                      [
+                                          "Amamos sus enseñanzas",
+                                          "Simiente de nuestras vidas",
+                                          "Es roca y fortaleza",
+                                          "Lumbrera a mi camino."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-100",
+                      "number":  "100",
+                      "title":  "El Señor Ya Viene Pronto",
+                      "stanzas":  [
+                                      [
+                                          "El Señor ya viene pronto,",
+                                          "Y tú, pueblo, ya estás listo",
+                                          "Tengo paz y tengo amor",
+                                          "Con mi salvador."
+                                      ],
+                                      [
+                                          "Llevaremos su palabra",
+                                          "Todos juntos sin ningún temor."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-101",
+                      "number":  "101",
+                      "title":  "Tu Nombre Oh Dios",
+                      "stanzas":  [
+                                      [
+                                          "Tu nombre oh Dios exaltaré,",
+                                          "Tu majestad levantaré",
+                                          "Por siempre te proclamaré",
+                                          "Mi alabanza elevaré."
+                                      ],
+                                      [
+                                          "Porque digno, digno eres Tú",
+                                          "A ti sea honor y poder",
+                                          "Digno, digno eres Tú",
+                                          "Recibe adoración, Señor."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-102",
+                      "number":  "102",
+                      "title":  "Aquel Que Nos Amo",
+                      "stanzas":  [
+                                      [
+                                          "Aquel que nos amó,",
+                                          "Testigo fiel, exaltare.",
+                                          "Al que es principio y fin,",
+                                          "Al gran Yo Soy, adorare."
+                                      ],
+                                      [
+                                          "A Jesús mi Señor, resplandor",
+                                          "De la gloria de Dios.",
+                                          "A Jesús mi gran rey,",
+                                          "Alabanza y honra daré."
+                                      ],
+                                      [
+                                          "Siempre te amaré, siempre te adoraré",
+                                          "Siempre te cantaré, siempre te exaltaré."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-103",
+                      "number":  "103",
+                      "title":  "Como El Ciervo",
+                      "stanzas":  [
+                                      [
+                                          "Como el ciervo busca por las aguas,",
+                                          "Así clama mi alma por ti, Señor.",
+                                          "Día y noche yo tengo sed de ti,",
+                                          "Y solo a ti buscaré."
+                                      ],
+                                      [
+                                          "Lléname, lléname Señor,",
+                                          "Dame más, más de tu amor.",
+                                          "Yo tengo sed, solo de ti,",
+                                          "Lléname, Señor."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-104",
+                      "number":  "104",
+                      "title":  "Tu Habitas",
+                      "stanzas":  [
+                                      [
+                                          "Tu eres Dios, eres Rey,",
+                                          "Eres grande y temible,",
+                                          "Tu eres luz, el amor,",
+                                          "Eres Cristo el Señor."
+                                      ],
+                                      [
+                                          "Tu habitas en las alabanzas",
+                                          "De tu pueblo, y en la hermosura",
+                                          "De tu santidad."
+                                      ],
+                                      [
+                                          "Tu eres santo, santo, santo, Hijo de Dios.",
+                                          "Tu eres digno, digno, digno. Altísimo Señor."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-105",
+                      "number":  "105",
+                      "title":  "Grandes Cosas",
+                      "stanzas":  [
+                                      [
+                                          "Grandes cosas Dios ha hecho",
+                                          "Por nosotros y por todos",
+                                          "Derramando bendiciones",
+                                          "Derramando su amor."
+                                      ],
+                                      [
+                                          "Levántate y ve al mundo",
+                                          "Y predica su palabra,",
+                                          "Porque ha subido la maldad",
+                                          "Delante de nuestro Señor."
+                                      ],
+                                      [
+                                          "Nunca vuelvas hacia atrás",
+                                          "Mi amada hermana",
+                                          "Este siglo ya termina",
+                                          "Permanece en la fe."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-106",
+                      "number":  "106",
+                      "title":  "El Gozo Del Señor",
+                      "stanzas":  [
+                                      [
+                                          "Y su gozo sin medida él nos da."
+                                      ],
+                                      [
+                                          "Si tienes ese gozo puedes tu cantar.",
+                                          "Y su gozo sin medida él nos da."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "El gozo del Señor mi fortaleza es."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-107",
+                      "number":  "107",
+                      "title":  "Venid Todos",
+                      "stanzas":  [
+                                      [
+                                          "Las maravillas de sus prodigios,",
+                                          "Pueblos todos, aclamad."
+                                      ],
+                                      [
+                                          "Porque grande son sus obras,",
+                                          "Su poder, maravilloso.",
+                                          "Cielos y tierra su nombre Glorificad."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Venid todos y celebrad, Venid todos y celebrad,"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-108",
+                      "number":  "108",
+                      "title":  "No Hay Problemas",
+                      "stanzas":  [
+                                      [
+                                          "No hay problemas que",
+                                          "Dios no lo resuelva",
+                                          "No hay montañas que él",
+                                          "No pueda mover."
+                                      ],
+                                      [
+                                          "Tormenta oscura no habrá,",
+                                          "Dios trae la calma.",
+                                          "Hondos pesares no habrán,",
+                                          "Dios te confortara"
+                                      ],
+                                      [
+                                          "Si él todas mis cargas llevo, sobre",
+                                          "Sus hombros, yo sé, mi hermano,",
+                                          "Que él te sostendrá."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-109",
+                      "number":  "109",
+                      "title":  "En Este Día Feliz",
+                      "stanzas":  [
+                                      [
+                                          "En este día feliz, en este santo lugar",
+                                          "Quiero tener un encuentro con Dios."
+                                      ],
+                                      [
+                                          "Quiero tener un encuentro con Dios",
+                                          "En este santo lugar de oración,",
+                                          "Su paz es real, su amor gozaré,",
+                                          "Quiero tener un encuentro con Dios."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-110",
+                      "number":  "110",
+                      "title":  "Cuando Miro Los Cielos",
+                      "stanzas":  [
+                                      [
+                                          "Cuando miro los cielos pienso en ti,",
+                                          "Veo aves que vuelan sobre el mar,",
+                                          "Oigo rayos potentes en tu voz,",
+                                          "Qué lindo es mirarte en tu creación."
+                                      ],
+                                      [
+                                          "Calmas el estruendo del mar,",
+                                          "Afirmas los montes con poder,",
+                                          "Tu das alegría a mi despertar,",
+                                          "Visitas la tierra con gran amor."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Te alabo Señor, te alabo Señor,",
+                                     "Es tu creación, es tu creación."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-111",
+                      "number":  "111",
+                      "title":  "Al Señor Yo Le Quiero Servir",
+                      "stanzas":  [
+                                      [
+                                          "Al Señor yo le quiero servir",
+                                          "Y entregarle mi vida solo a Él",
+                                          "Hasta el día en que tenga que partir",
+                                          "Y por siempre su nombre alabaré."
+                                      ],
+                                      [
+                                          "He peleado la batalla oh Señor",
+                                          "Le diré mi carrera terminó",
+                                          "He guardado también toda la fe"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Solo espero que me vengas a llevar"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-112",
+                      "number":  "112",
+                      "title":  "Si Me Preguntan",
+                      "stanzas":  [
+                                      [
+                                          "Si me preguntan",
+                                          "Porque estoy contento",
+                                          "Si me preguntan",
+                                          "porque canto así."
+                                      ],
+                                      [
+                                          "lavado con su sangre",
+                                          "Y en una nube blanca",
+                                          "volverá por mí."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Es porque Cristo me ha"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-113",
+                      "number":  "113",
+                      "title":  "Paz En La Tormenta",
+                      "stanzas":  [
+                                      [
+                                          "Cuando lloras por las veces",
+                                          "Que intentaste,",
+                                          "Y tratas de olvidar las lagrimas",
+                                          "Que lloraste.",
+                                          "Solo tienes pena y tristeza,",
+                                          "El futuro incierto esperas.",
+                                          "Puedes tener Paz en la Tormenta."
+                                      ],
+                                      [
+                                          "Puedes tener paz en la",
+                                          "Tormenta, fe y esperanza,",
+                                          "Cuando no puedas seguir.",
+                                          "Aun con tu mundo hecho pedazos,",
+                                          "El Señor guiara tus pasos.",
+                                          "En paz en medio de la tormenta."
+                                      ],
+                                      [
+                                          "Muchas veces, yo me siento",
+                                          "Igual que tu, y mi corazón",
+                                          "Anhela algo real.",
+                                          "El Señor viene a mi",
+                                          "Y me ayuda a seguir,",
+                                          "En paz en medio de la tormenta."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-114",
+                      "number":  "114",
+                      "title":  "Oh, Ven",
+                      "stanzas":  [
+                                      [
+                                          "Oh, ven,",
+                                          "Ven y deléitate en el Señor,",
+                                          "Y él te concederá,",
+                                          "Las peticiones de tu corazón."
+                                      ],
+                                      [
+                                          "Confía solo en él, y él te dará,",
+                                          "Espera solo en él, y él hará."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-115",
+                      "number":  "115",
+                      "title":  "Este Avivamiento",
+                      "stanzas":  [
+                                      [
+                                          "Este avivamiento, quien lo apagará",
+                                          "Si el Señor lo ha dado, quien lo quitara."
+                                      ],
+                                      [
+                                          "Ni mi padre, ni mi madre",
+                                          "Nadie lo podrá apagar",
+                                          "Gracias Señor, en tu amor",
+                                          "haznos crecer."
+                                      ],
+                                      [
+                                          "No vivo yo, mas Cristo vive en mí,",
+                                          "Para mí el vivir es Cristo.",
+                                          "No vivo yo........"
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Para mí el morir es vivir."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-116",
+                      "number":  "116",
+                      "title":  "Te Exaltare Mi Dios, Mi Rey",
+                      "stanzas":  [
+                                      [
+                                          "Te exaltare mi Dios, mi rey,",
+                                          "Y bendeciré tu nombre.",
+                                          "Eternamente y para siempre,",
+                                          "Cada día te bendeciré."
+                                      ],
+                                      [
+                                          "Y alabaré tu nombre,",
+                                          "Eternamente y para siempre,",
+                                          "Grande es Jehová,",
+                                          "Y digno de suprema alabanza;",
+                                          "Y su grandeza es inescrutable,",
+                                          "Cada día te bendeciré."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-117",
+                      "number":  "117",
+                      "title":  "Enviame Señor",
+                      "stanzas":  [
+                                      [
+                                          "Envíame Señor, envíame Señor;",
+                                          "Envíame, Señor, a predicar;",
+                                          "Y dame tu poder, y dame tu poder,",
+                                          "Y dame tu poder para guiar,",
+                                          "Por sendas de salud, por sendas de salud,",
+                                          "Por sendas de salud al pecador."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Envíame Señor, envíame Señor;",
+                                     "Envíame, Señor, a predicar."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-118",
+                      "number":  "118",
+                      "title":  "Yo Quiero Mas De Cristo",
+                      "stanzas":  [
+                                      [
+                                          "Yo quiero más y más de Cristo,",
+                                          "Yo quiero más de su poder,",
+                                          "Yo quiero más de su presencia,",
+                                          "Yo quiero más y más de él."
+                                      ],
+                                      [
+                                          "Él quiere más y más de mí,",
+                                          "Él quiere más de mi amor,",
+                                          "Él quiere todo lo que tengo,",
+                                          "Él quiere todo lo que soy"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-119",
+                      "number":  "119",
+                      "title":  "Mi Casa Y Yo Serviremos A Jehová",
+                      "stanzas":  [
+                                      [
+                                          "Escojan ustedes hoy a quien servir",
+                                          "Pues yo tengo decidido lo que he de hacer,",
+                                          "En medio de este mundo adultero y pecador,",
+                                          "Yo digo lo mismo que dijo Josué."
+                                      ],
+                                      [
+                                          "Yo se que con este canto me comprometo,",
+                                          "A guardar el testimonio de mi familia,",
+                                          "Porque si no puedo administrar mi casa,",
+                                          "Tampoco la iglesia del Señor podré."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Mi casa y yo serviremos a Jehová"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-120",
+                      "number":  "120",
+                      "title":  "Gracias Señor Por El Día Tan Lindo De Hoy",
+                      "stanzas":  [
+                                      [
+                                          "Gracias Señor por el día tan lindo de hoy",
+                                          "Gracias Señor por la vida y la salud."
+                                      ],
+                                      [
+                                          "Al saber que me amas tú.",
+                                          "Que hermoso es, que hermoso es, maravilloso es",
+                                          "Es saber que me amas tú."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Hoy yo vengo a ti."
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-121",
+                      "number":  "121",
+                      "title":  "Perseveremos Hermanos",
+                      "stanzas":  [
+                                      [
+                                          "Perseveremos hermanos",
+                                          "Hasta el fin, hasta el fin",
+                                          "La venida del Señor, cerca esta, cerca esta."
+                                      ],
+                                      [
+                                          "Hermano mío nunca desmayes",
+                                          "Aunque la gente hable contra ti,",
+                                          "Mejor procura mirar al cielo",
+                                          "El Señor Jesús está contigo."
+                                      ],
+                                      [
+                                          "Perseveremos hermanos",
+                                          "Orando, cantando,",
+                                          "La venida del Señor cerca esta, Cerca esta."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-122",
+                      "number":  "122",
+                      "title":  "Maravilloso Es El Amor De Dios",
+                      "stanzas":  [
+                                      [
+                                          "Maravilloso es El.",
+                                          "Tan alto, no puedo subir allá,",
+                                          "Tan profundo no puedo bajar allá,",
+                                          "Tan ancho, no puedo alcanzar allá.",
+                                          "Maravilloso es El."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Maravilloso es el amor de Dios"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-123",
+                      "number":  "123",
+                      "title":  "Yo Tengo Un Amigo Que Me Ama",
+                      "stanzas":  [
+                                      [
+                                          "Yo tengo un amigo que me ama,",
+                                          "Me ama, me ama.",
+                                          "Yo tengo un amigo que me ama,",
+                                          "Su nombre es Jesús."
+                                      ],
+                                      [
+                                          "Que me ama, que me ama,",
+                                          "Que me ama, con su inmenso amor,",
+                                          "Que me ama, que me ama,",
+                                          "Su nombre es Jesús."
+                                      ],
+                                      [
+                                          "Tú tienes un amigo que te ama….",
+                                          "Tenemos un amigo que nos ama…."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-124",
+                      "number":  "124",
+                      "title":  "Demos Gracias Al Señor",
+                      "stanzas":  [
+                                      [
+                                          "Demos gracias al Señor, demos gracias",
+                                          "demos gracias por su amor"
+                                      ],
+                                      [
+                                          "Por las mañanas las aves cantan",
+                                          "las alabanzas de Cristo el Salvador,",
+                                          "También nosotros le cantaremos",
+                                          "las alabanzas de Cristo el Salvador."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-125",
+                      "number":  "125",
+                      "title":  "Solamente En Cristo",
+                      "stanzas":  [
+                                      [
+                                          "Solamente en Cristo, solamente en El,",
+                                          "La salvación se encuentra en El,",
+                                          "No hay otro nombre dado a los hombres,",
+                                          "Solamente en Cristo, solamente en El."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-126",
+                      "number":  "126",
+                      "title":  "Solo El Poder De Dios",
+                      "stanzas":  [
+                                      [
+                                          "Solo el poder de Dios",
+                                          "Puede cambiar tu ser,",
+                                          "La prueba yo te doy, El",
+                                          "Me ha cambiado a mí,"
+                                      ],
+                                      [
+                                          "No ves que soy feliz siguiendo al Señor,",
+                                          "Nueva criatura soy, nueva soy."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-127",
+                      "number":  "127",
+                      "title":  "Padre Abre Mi Corazón",
+                      "stanzas":  [
+                                      [
+                                          "Padre abre mi corazón",
+                                          "Quiero tener por las almas pasión",
+                                          "Muchos están por ahí esperando",
+                                          "Y yo aquí sin nada que hacer."
+                                      ],
+                                      [
+                                          "Quiero ir, orar y contribuir,",
+                                          "Quiero ser un vaso usado por ti",
+                                          "Oh Padre, abre mi corazón"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-128",
+                      "number":  "128",
+                      "title":  "Ya Es Tiempo Levantémonos",
+                      "stanzas":  [
+                                      [
+                                          "Ya es tiempo mis hermanos levantémonos,",
+                                          "Del fatal y largo sueño",
+                                          "despertémonos,",
+                                          "Y llevémosles a toda criatura",
+                                          "El mensaje de paz y salvación."
+                                      ],
+                                      [
+                                          "Quien irá, quien irá,",
+                                          "Quien la luz les llevara,",
+                                          "Quien irá, quien irá,",
+                                          "Quien testigo fiel será,"
+                                      ],
+                                      [
+                                          "Si en tu viña son muy pocos los obreros,",
+                                          "Quien irá, quien irá a tu viña hoy.",
+                                          "Yo iré, yo iré, yo la luz les llevaré",
+                                          "Yo iré, yo iré, yo testigo fiel seré",
+                                          "Si en tu viña son muy pocos los obreros,",
+                                          "Yo iré, yo iré, a tu viña hoy."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-129",
+                      "number":  "129",
+                      "title":  "Queremos Darte Gloria",
+                      "stanzas":  [
+                                      [
+                                          "Queremos darte gloria y alabanza",
+                                          "Levantamos nuestras manos",
+                                          "Adorándote Señor."
+                                      ],
+                                      [
+                                          "Grande eres Tú,",
+                                          "Grandes tus milagros son,",
+                                          "No hay otro como Tú",
+                                          "No lo hay, no hay otro como Tú"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-130",
+                      "number":  "130",
+                      "title":  "Por Jehová Son Ordenados",
+                      "stanzas":  [
+                                      [
+                                          "Por Jehová son ordenados",
+                                          "los pasos del hombre,",
+                                          "y el aprueba su camino",
+                                          "cuando el hombre cayere no dejará postrado.",
+                                          "Porque Dios lo sostiene con su mano",
+                                          "Con su mano, con su mano,",
+                                          "Porque Dios lo sostiene con su mano."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-131",
+                      "number":  "131",
+                      "title":  "Todavía Hay Almas Que Salvar",
+                      "stanzas":  [
+                                      [
+                                          "Cristo Jesús tu juicio ya esta cerca,",
+                                          "Que será de mi Señor,",
+                                          "Todavía hay almas que salvar",
+                                          "Por el mundo guíame Señor, a llevar tu palabra"
+                                      ],
+                                      [
+                                          "Muchos te necesitan Señor,",
+                                          "Todavía hay almas que salvar",
+                                          "hermanos no desmayen, vamos a la lucha",
+                                          "que Jesús es nuestro capitán",
+                                          "vamos rescatemos a las almas perdidas,",
+                                          "cumpliremos nuestra misión",
+                                          "Todavía hay almas que salvar"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-132",
+                      "number":  "132",
+                      "title":  "Gracias Padre",
+                      "stanzas":  [
+                                      [
+                                          "Gracias Padre, gracias hijo de Dios",
+                                          "de tus promesas no me olvidare"
+                                      ],
+                                      [
+                                          "orare oh Señor orare,",
+                                          "cantare al Señor cantare",
+                                          "porque tu eres mi fiel compañero,",
+                                          "porque tu eres mi fiel consejero"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-133",
+                      "number":  "133",
+                      "title":  "Poco Tiempo Sera",
+                      "stanzas":  [
+                                      [
+                                          "Poco tiempo será",
+                                          "El sufrimiento aquí para mi",
+                                          "Poco tiempo será para mi."
+                                      ],
+                                      [
+                                          "Mucho gozo será",
+                                          "cuando me llame a mi el Salvador",
+                                          "mucho gozo será para mi."
+                                      ],
+                                      [
+                                          "No importa hermanos sufrir aquí",
+                                          "Allá en el cielo no sufrirás",
+                                          "vestido blanco allí tendrás",
+                                          "coronas de oro heredaras."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-134",
+                      "number":  "134",
+                      "title":  "Mi Gozo Es Grande",
+                      "stanzas":  [
+                                      [
+                                          "Mi gozo es grande, grande",
+                                          "Grande al verte a ti"
+                                      ],
+                                      [
+                                          "La paz de Dios te deseo",
+                                          "La paz de Dios, de Dios",
+                                          "Deseo para ti."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Mi gozo es grande al verte"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-135",
+                      "number":  "135",
+                      "title":  "Esta Es La Casa Del Señor",
+                      "stanzas":  [
+                                      [
+                                          "casa de Dios, puerta del cielo",
+                                          "El la llamo mi casa de oración",
+                                          "Esta es la casa del Señor"
+                                      ],
+                                      [
+                                          "Cuando el pueblo del Señor alaba a Dios",
+                                          "suceden cosas, suceden cosas maravillosas."
+                                      ],
+                                      [
+                                          "Hay sanidad liberación",
+                                          "Cuando se siente la presencia del Señor"
+                                      ],
+                                      [
+                                          "Aquí se siente la presencia de Dios",
+                                          "Siento el fuego del Espíritu Santo",
+                                          "Siento gozo, siento paz",
+                                          "Siento el amor que mi Dios me da."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Esta es la casa del Señor"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-136",
+                      "number":  "136",
+                      "title":  "Un Día Mas En Las Manos Del Señor",
+                      "stanzas":  [
+                                      [
+                                          "Un día mas en las manos del Señor",
+                                          "pasan días, pasan meses ,pasan",
+                                          "años seguiré, en las manos,",
+                                          "en las manos del Señor"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-137",
+                      "number":  "137",
+                      "title":  "Yo Se Que Cristo Siempre Me Ayudara",
+                      "stanzas":  [
+                                      [
+                                          "Yo se que Cristo siempre me ayudara",
+                                          "si consagro todo a El y si soy su siervo fiel",
+                                          "yo se que Cristo siempre me ayudara."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-138",
+                      "number":  "138",
+                      "title":  "Yo Te Amo Con El Amor Del Señor",
+                      "stanzas":  [
+                                      [
+                                          "Yo te amo con el amor del Señor",
+                                          "Porque en ti puedo ver",
+                                          "La belleza de mi Señor",
+                                          "Yo te amo con el amor del Señor,"
+                                      ],
+                                      [
+                                          "Nos amamos con el amor del Señor....."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-139",
+                      "number":  "139",
+                      "title":  "Yo Soy Tu Vaso Señor",
+                      "stanzas":  [
+                                      [
+                                          "Yo soy tu vaso Señor,",
+                                          "haz de mi lo que quieras",
+                                          "Hazme de la forma que tu quieras",
+                                          "Porque tu eres el alfarero"
+                                      ],
+                                      [
+                                          "Jehová Señor, Espitu de poder",
+                                          "Oh Señor llena mi vaso de tal manera,",
+                                          "Que pueda amarte, alabarte y glorificarte",
+                                          "Con todo el corazón"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-140",
+                      "number":  "140",
+                      "title":  "Porque No Me Avergüenzo",
+                      "stanzas":  [
+                                      [
+                                          "Porque no me avergüenzo,",
+                                          "no me avergüenzo",
+                                          "del evangelio de mi Dios",
+                                          "porque es poder de Dios para salvación",
+                                          "a, todo aquel que en el cree la....la...."
+                                      ],
+                                      [
+                                          "porque en el evangelio la justicia",
+                                          "de mi Dios se revela por fe y para fe",
+                                          "como esta escrito, mas el justo por fe",
+                                          "vivirá la....la....."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-141",
+                      "number":  "141",
+                      "title":  "Estamos Contentos",
+                      "stanzas":  [
+                                      [
+                                          "Estamos contentos porque tú",
+                                          "Hoy cumples un año mas",
+                                          "Que Dios te bendiga toda la vida."
+                                      ],
+                                      [
+                                          "hermano del alma y que seas feliz",
+                                          "muy feliz."
+                                      ]
+                                  ],
+                      "chorus":  [
+                                     "Que Dios te bendiga  (cada ves mas)"
+                                 ],
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-142",
+                      "number":  "142",
+                      "title":  "Cristo Es La Peña De Horeb",
+                      "stanzas":  [
+                                      [
+                                          "Cristo es la peña de Horeb",
+                                          "que esta brotando",
+                                          "Agua de vida saludable para ti."
+                                      ],
+                                      [
+                                          "Ven, a tomarla que es mas",
+                                          "dulce que la miel",
+                                          "Refresca el alma, refresca todo tu ser.",
+                                          "Cristo es la peña de Horeb",
+                                          "que esta brotando,",
+                                          "Agua de vida saludable para ti."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-143",
+                      "number":  "143",
+                      "title":  "Dios Es Amor",
+                      "stanzas":  [
+                                      [
+                                          "Dios es amor la Biblia lo dice",
+                                          "Dios es amor san Juan lo repite",
+                                          "Dios es amor búscalo y veras",
+                                          "En el capitulo cuatro versículo ocho,",
+                                          "Primera de Juan."
+                                      ],
+                                      [
+                                          "Dios envió a su hijo amado",
+                                          "Dios envió al mundo perdido",
+                                          "Para salvar búscalo y veras",
+                                          "En el capitulo cuatro versículo quince",
+                                          "Primera de Juan."
+                                      ],
+                                      [
+                                          "Todo aquel que cree en Cristo",
+                                          "Ama y guarda sus mandamientos",
+                                          "Vence al mundo búscalo y veras",
+                                          "En el capitulo cinco versículo cuatro",
+                                          "Primera de Juan."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-144",
+                      "number":  "144",
+                      "title":  "El Amor ( Romanos 13)",
+                      "stanzas":  [
+                                      [
+                                          "Si yo conociera, todos los misterios.",
+                                          "Los secretos de la ciencia",
+                                          "y no tengo amor,",
+                                          "Si yo poseyera esa fe capaz de,",
+                                          "Trasladar a los montes",
+                                          "y no tengo amor."
+                                      ],
+                                      [
+                                          "Vengo a ser como un metal que resuena",
+                                          "O un platillo que hace ruido y nada mas,",
+                                          "Ruido y nada mas."
+                                      ],
+                                      [
+                                          "Si no tengo amor, nada, nada soy",
+                                          "El amor, el amor, no deja de ser,",
+                                          "El amor, el amor, busca siempre el bien,",
+                                          "El amor, el amor, dice la verdad.",
+                                          "El amor."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-145",
+                      "number":  "145",
+                      "title":  "No Tienes Excusa",
+                      "stanzas":  [
+                                      [
+                                          "Alma querida en donde vagas",
+                                          "En las tinieblas te vas a perder."
+                                      ],
+                                      [
+                                          "No tienes excusa, no tienes perdón,",
+                                          "no tienes francas las puertas de Dios."
+                                      ],
+                                      [
+                                          "Si Jesucristo viniera este día,",
+                                          "cual es tu excusa, que vas a decir."
+                                      ],
+                                      [
+                                          "Hoy te invitamos oh vil pecador,",
+                                          "en Jesucristo hallaras el perdón."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-146",
+                      "number":  "146",
+                      "title":  "Vamos Hacia Delante",
+                      "stanzas":  [
+                                      [
+                                          "Vamos hermanas hacia delante",
+                                          "Por el camino de vida eterna",
+                                          "Ya falta poco para llegar."
+                                      ],
+                                      [
+                                          "Aunque la lucha es muy dura",
+                                          "Es pedregoso el camino",
+                                          "Es fatigoso el caminar",
+                                          "No te desanimes hermana"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-147",
+                      "number":  "147",
+                      "title":  "Tal Como Soy",
+                      "stanzas":  [
+                                      [
+                                          "Tal como soy, Señor,",
+                                          "Sin nada que ofrecer mas que mi canción",
+                                          "No tengo mas que darte pues todo es",
+                                          "tuyo Señor."
+                                      ],
+                                      [
+                                          "Tal como soy , Señor,",
+                                          "Sin nada que entregar mas que el corazón,",
+                                          "Me rindo todo a ti, tómame Señor,",
+                                          "tal como soy."
+                                      ],
+                                      [
+                                          "Acéptame como ofrenda de amor,",
+                                          "Como un sacrificio agradable en tu honor,",
+                                          "Grato perfume yo quiero ser, Señor."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-148",
+                      "number":  "148",
+                      "title":  "Pronto Llegaremos",
+                      "stanzas":  [
+                                      [
+                                          "pronto llegaremos ante nuestro padre",
+                                          "Allá en su reino ya no habrá tristeza",
+                                          "Y a este mundo por fin dejaremos",
+                                          "Toda amargura y preocupaciones"
+                                      ],
+                                      [
+                                          "todos los creyentes Que feliz seremos",
+                                          "Vestidos de blanco Color de la nieve",
+                                          "Y en la cabeza corona de oro",
+                                          "Y todos felices arpas tocaremos",
+                                          "por la calle de oro todos andaremos",
+                                          "Dando aleluya a nuestro gran padre",
+                                          "En grandes palacios todos viviremos",
+                                          "Y olvidaremos todo de la tierra"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-149",
+                      "number":  "149",
+                      "title":  "Aunque Un Ejercito",
+                      "stanzas":  [
+                                      [
+                                          "aunque un ejército acampe contra mi",
+                                          "Acampe contra mi No temerá mi corazón"
+                                      ],
+                                      [
+                                          "aunque contra mí se levanten guerra",
+                                          "yo estaré confiado en mí Salvador"
+                                      ],
+                                      [
+                                          "de quien temeré, de quien temeré",
+                                          "Jehová es la fortaleza de mi vida"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-150",
+                      "number":  "150",
+                      "title":  "Trigo Soy",
+                      "stanzas":  [
+                                      [
+                                          "Ya se acerca en el cielo la cosecha",
+                                          "En los campos del Señor, del Señor",
+                                          "Aunque la cizaña crezca",
+                                          "Juntamente con el trigo",
+                                          "Tú la apartaras Señor"
+                                      ],
+                                      [
+                                          "Trigo soy , del granero  del Señor",
+                                          "Por la sangre de mi Cristo",
+                                          "Y el poder de Jesucristo",
+                                          "A su granero yo voy"
+                                      ],
+                                      [
+                                          "Ya parece que contempla mi Jesús",
+                                          "Contemplando su labor, su labor",
+                                          "Gozando de la semilla",
+                                          "Que sembró con alegría",
+                                          "En mi pobre corazón"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-151",
+                      "number":  "151",
+                      "title":  "Mujeres Cristianas Trabajan",
+                      "stanzas":  [
+                                      [
+                                          "Las mujeres cristianas trabajan",
+                                          "Con amor, con paciencia y con fe",
+                                          "Mejorar el hogar solo busca",
+                                          "Implorando de Dios el poder,"
+                                      ],
+                                      [
+                                          "Nuestra fe triunfara",
+                                          "Expresada en trabajo tenaz",
+                                          "El amor unirá",
+                                          "Nuestras almas en grato solaz,",
+                                          "Con tesoros de amor en el alma",
+                                          "Con paciencia incansable en el bien",
+                                          "Halle gracia divina y sea sabia",
+                                          "Cada madre al cumplir su deber,"
+                                      ],
+                                      [
+                                          "Extendidos los brazos formemos",
+                                          "de constancia y valor noble unión",
+                                          "trabajando y cantando elevemos",
+                                          "nuestro ser el hogar la nación."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-152",
+                      "number":  "152",
+                      "title":  "Oh Cristo",
+                      "stanzas":  [
+                                      [
+                                          "Oh Cristo, Cristo amado",
+                                          "Alumbra pues mi camino",
+                                          "Para llevar tu palabra",
+                                          "A pueblo desconocido"
+                                      ],
+                                      [
+                                          "Jehová es mi padre",
+                                          "Cristo es mi Salvador",
+                                          "Y El Espíritu Santo",
+                                          "Es mi fortaleza"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-153",
+                      "number":  "153",
+                      "title":  "Que Mas Puedo Ofrecerte",
+                      "stanzas":  [
+                                      [
+                                          "qué más puedo ofrecerte",
+                                          "Solamente mi corazón",
+                                          "solamente mi corazón",
+                                          "Te puedo ofrecer oh Señor"
+                                      ],
+                                      [
+                                          "Mi vida, mi vida",
+                                          "Solo es tuyo oh Señor"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-154",
+                      "number":  "154",
+                      "title":  "Conforme Al Corazon De Dios",
+                      "stanzas":  [
+                                      [
+                                          "oh Señor has de mi corazón",
+                                          "Conforme a tu propósito",
+                                          "Un corazón de obediencia",
+                                          "Corazón tuyo para amar"
+                                      ],
+                                      [
+                                          "quiero cada día caminar",
+                                          "Conforme al corazón tuyo",
+                                          "Quiero cada día trabajar",
+                                          "Conforme a tu voluntad"
+                                      ],
+                                      [
+                                          "crea en mi un corazón limpio",
+                                          "Y renueva mi espíritu",
+                                          "Ya mi está dispuesta",
+                                          "Dispuesta a ser moldeada"
+                                      ],
+                                      [
+                                          "has permanecer tu palabra",
+                                          "Muy profundo de mi corazón",
+                                          "Para caminar en pos de ti",
+                                          "Toda mi vida oh Señor"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-155",
+                      "number":  "155",
+                      "title":  "Prueba De Tu Amor",
+                      "stanzas":  [
+                                      [
+                                          "Prueba de tu amor",
+                                          "Me diste oh Señor",
+                                          "toma, toma tu mi mano",
+                                          "Caminar contigo quiero oh Señor"
+                                      ],
+                                      [
+                                          "Señor me falta la fe",
+                                          "A quien le debo pedir",
+                                          "yo le pido a Jesucristo",
+                                          "Que me dé su gracia y su bendición"
+                                      ],
+                                      [
+                                          "Señor ayúdame",
+                                          "Hacer tu voluntad",
+                                          "toma, toma tu mi vida",
+                                          "Alabarte siempre quiero yo Señor"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-156",
+                      "number":  "156",
+                      "title":  "Tu Palabra Señor",
+                      "stanzas":  [
+                                      [
+                                          "Tu palabra Señor",
+                                          "alimenta mi alma",
+                                          "y nos inspira a vivir",
+                                          "una vida de santidad"
+                                      ],
+                                      [
+                                          "Aleluya para que seas obediente",
+                                          "Aleluya mostrando tu testimonio"
+                                      ],
+                                      [
+                                          "como siervos de Jesús",
+                                          "enseñando vivirás",
+                                          "la sana doctrina",
+                                          "al cuerpo de Cristo"
+                                      ],
+                                      [
+                                          "fuiste escogido",
+                                          "por la gracia del padre",
+                                          "Y nos mandó a predicar",
+                                          "las buenas nuevas de Cristo"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-157",
+                      "number":  "157",
+                      "title":  "El Señor Te Llama A Ti",
+                      "stanzas":  [
+                                      [
+                                          "el Señor te llama a ti,",
+                                          "El Señor me llama a mi",
+                                          "Y hay que obedecer",
+                                          "porque Dios quiere de ti"
+                                      ],
+                                      [
+                                          "Seas mujer de oración",
+                                          "Intercediendo por nuestro pueblo"
+                                      ],
+                                      [
+                                          "sigamos adelante",
+                                          "llevando el evangelio",
+                                          "por todo el mundo"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-158",
+                      "number":  "158",
+                      "title":  "Yo Me Voy Con El Señor",
+                      "stanzas":  [
+                                      [
+                                          "yo me voy con El Señor",
+                                          "Tú te quedas con El Señor",
+                                          "talvez nos veamos en otro lugar",
+                                          "O será en la eternidad"
+                                      ],
+                                      [
+                                          "hermanas de este lugar",
+                                          "Sigan firmes en El Señor",
+                                          "pronto si muy pronto",
+                                          "Viene El Señor",
+                                          "Preparado deben estar"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-159",
+                      "number":  "159",
+                      "title":  "He Tenido Que Pasar",
+                      "stanzas":  [
+                                      [
+                                          "He tenido que pasar",
+                                          "Ríos valles y montañas",
+                                          "Para seguir predicando",
+                                          "Que no hay mejor que mi Cristo"
+                                      ],
+                                      [
+                                          "Qué lindo estar aquí, Vivir cantando así"
+                                      ],
+                                      [
+                                          "Mañana por la mañana",
+                                          "Partiré para otros pueblos",
+                                          "Allá me esperan hermanos",
+                                          "Para seguir predicando."
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  },
+                  {
+                      "id":  "default-160",
+                      "number":  "160",
+                      "title":  "No Hay Lugar Más Alto",
+                      "stanzas":  [
+                                      [
+                                          "A tus pies, arde mi corazón",
+                                          "A tus pies, entrego lo que soy",
+                                          "Ese lugar de mi seguridad",
+                                          "Donde nadie me puede señalar"
+                                      ],
+                                      [
+                                          "Me perdonaste",
+                                          "Me acercaste a tu presencia",
+                                          "Me levantaste",
+                                          "Hoy me postro a adorarte"
+                                      ],
+                                      [
+                                          "No hay lugar más alto, más grande",
+                                          "Que estar a tus pies, que estar a tus pies",
+                                          "No hay lugar más alto, más grande",
+                                          "Que estar a tus pies, que estar a tus pies"
+                                      ],
+                                      [
+                                          "Y aquí permaneceré",
+                                          "Postrado a tus pies",
+                                          "Y aquí permaneceré",
+                                          "A los pies de Cristo"
+                                      ]
+                                  ],
+                      "chorus":  null,
+                      "isUserCreated":  false
+                  }
+              ]
+}
