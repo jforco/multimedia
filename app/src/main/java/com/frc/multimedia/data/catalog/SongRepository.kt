@@ -65,6 +65,15 @@ class SongRepository(context: Context) {
 
     fun exportTo(uri: Uri): Boolean = catalog.exportTo(uri)
 
+    /** Si hay una copia anterior del catálogo para restaurar. */
+    fun hasBackup(): Boolean = catalog.hasBackup()
+
+    @Synchronized
+    fun restoreBackup(): Boolean = catalog.restoreBackup().also { if (it) refresh() }
+
+    @Synchronized
+    fun resetToFactory(): Boolean = catalog.resetToFactory().also { if (it) refresh() }
+
     @Synchronized
     fun importFrom(uri: Uri, overwrite: Boolean): SongCatalog.ImportResult {
         val result = catalog.importFrom(uri, overwrite)

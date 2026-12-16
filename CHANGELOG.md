@@ -7,6 +7,30 @@ reconstruido a partir de `PRUEBAS.md`: las tandas anteriores al 11/11/2026 y las
 «3.x» no tienen fecha propia y no aparecen aquí. Desde ahora, añade una entrada por cada
 cambio visible.
 
+## Sin publicar (16/12/2026)
+
+### Añadido
+
+- Catálogo de canciones ilegible: copia automática del estado anterior y, en la portada,
+  «Restaurar copia» o «Empezar de cero» (el archivo dañado se conserva aparte).
+- Importar un catálogo ahora se valida entero (máx. 5 MB, 5000 canciones, ids únicos); si algo
+  falla, no se importa nada.
+
+### Cambiado
+
+- Tamaño máximo de trama del protocolo: 1 MiB (antes 16 MiB).
+- Código interno: la transferencia de archivos pasa a `FileTransfer` y los diálogos de control
+  a `ControlDialogs.kt`, sin cambios visibles.
+
+### Pruebas
+
+- 93 unitarias + 56 instrumentadas en verde.
+
+### Limpieza
+
+- APK de entrega de 4,2 MB a 2,8 MB: iconos del lanzador a 512 px, y fuera dependencias
+  y recursos sin uso (`navigation-compose`, `ui-tooling-preview`, textos y colores sueltos).
+
 ## Sin publicar (15/12/2026)
 
 ### Añadido

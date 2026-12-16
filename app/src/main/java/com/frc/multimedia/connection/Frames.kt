@@ -16,6 +16,9 @@ object Frames {
         (type and 0xFF).toByte()
     )
 
+    /** Si la longitud anunciada en una cabecera es aceptable (0..[Protocol.MAX_FRAME]). */
+    fun isValidLength(length: Int): Boolean = length in 0..Protocol.MAX_FRAME
+
     fun readInt(bytes: ByteArray, start: Int): Int {
         return ((bytes[start].toInt() and 0xFF) shl 24) or
             ((bytes[start + 1].toInt() and 0xFF) shl 16) or

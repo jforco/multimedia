@@ -33,5 +33,5 @@ con fecha y título en español:
 - Diagnóstico nuevo en Ajustes → Diagnóstico: «Comprobar salida de vídeo».
 - Verificado con pantalla externa virtual 1920×1080: «Proyector detectado · 16:9» y el
   logo de Adoro pintado en la `Presentation`.
-- 83 unitarias + 44 instrumentadas en verde; builds correctas.
+- Recuento de unitarias e instrumentadas en verde (y actualiza la cabecera de `PRUEBAS.md`, única fuente de los totales); builds correctas.
 ```

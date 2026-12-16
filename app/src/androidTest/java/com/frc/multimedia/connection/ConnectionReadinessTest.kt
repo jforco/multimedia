@@ -6,16 +6,20 @@ import android.graphics.Bitmap
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.frc.multimedia.core.model.ConnectionState
+import com.frc.multimedia.core.model.ImportedFile
 import com.frc.multimedia.core.model.ProjectionContent
 import com.frc.multimedia.core.model.Song
 import com.frc.multimedia.data.catalog.SongRepository
+import com.frc.multimedia.data.content.ContentLimits
 import com.frc.multimedia.data.content.ContentRepository
 import com.frc.multimedia.data.projection.ProjectionState
 import com.frc.multimedia.data.thumbnail.ThumbnailStore
 import com.frc.multimedia.util.sha256
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
@@ -237,6 +241,74 @@ class ConnectionReadinessTest {
         }
     }
 
+    @Test
+    fun unaOfertaMayorQueElMaximoSeRechazaSinPedirDatos() = runBlocking {
+        val hash = sha256(ByteArrayInputStream(ByteArray(16)))
+        val offer = FileOfferMessage(
+            "demasiado-grande", "enorme.pdf", "PDF", ContentLimits.MAX_FILE_BYTES + 1, 1, hash
+        )
+        Peer().use { peer ->
+            connectPresenter(peer)
+            peer.writeFrame(Protocol.TYPE_FILE_OFFER, json.encodeToString(offer))
+            // Lo primero (y único) que contesta es FILE_DONE con el motivo; nunca FILE_READY.
+            val types = mutableListOf<Int>()
+            var done: FileDoneMessage? = null
+            while (done == null) {
+                val (type, payload) = peer.readFrame()
+                types += type
+                if (type == Protocol.TYPE_FILE_DONE) done = json.decodeFromString<FileDoneMessage>(payload)
+            }
+            assertTrue(!done.success)
+            assertEquals(ContentLimits.tooLargeMessage, done.error)
+            assertTrue(Protocol.TYPE_FILE_READY !in types)
+            assertTrue(manager.incoming.value.isEmpty())
+            assertTrue(File(directory, "incoming").listFiles().orEmpty().isEmpty())
+            assertTrue(contentRepository.files.value.isEmpty())
+            // La conexión sigue viva: un rechazo no es un error de enlace.
+            assertEquals(ConnectionState.CONNECTED, manager.state.value)
+        }
+    }
+
+    @Test
+    fun unaOfertaDentroDelLimiteSeAcepta() = runBlocking {
+        val hash = sha256(ByteArrayInputStream(ByteArray(16)))
+        val offer = FileOfferMessage("dentro-del-limite", "pequeno.pdf", "PDF", 1024, 1, hash)
+        Peer().use { peer ->
+            connectPresenter(peer)
+            peer.writeFrame(Protocol.TYPE_FILE_OFFER, json.encodeToString(offer))
+            assertTrue(json.decodeFromString<FileReadyMessage>(peer.readPayload(Protocol.TYPE_FILE_READY)).ready)
+        }
+    }
+
+    @Test
+    fun elRemotoNoEnviaUnArchivoMayorQueElMaximo() = runBlocking {
+        // Archivo disperso: ocupa casi nada en disco pero mide más que el máximo.
+        val big = File(directory, "enorme.pdf")
+        java.io.RandomAccessFile(big, "rw").use { it.setLength(ContentLimits.MAX_FILE_BYTES + 1) }
+        val file = ImportedFile("id", "enorme.pdf", "PDF", big.path, size = big.length())
+        Peer().use { peer ->
+            confirmIdle(peer)
+            val error = CompletableDeferred<String>()
+            // UNDISPATCHED: el flujo no repite emisiones; hay que estar suscrito antes de enviar.
+            val collector = launch(start = CoroutineStart.UNDISPATCHED) { error.complete(manager.transferError.first()) }
+            manager.sendFile(file)
+            val message = withTimeout(4000) { error.await() }
+            collector.cancel()
+            assertTrue(message, message.contains(ContentLimits.tooLargeMessage))
+            // No llegó ninguna oferta al presentador.
+            assertEquals(ConnectionState.CONNECTED, manager.state.value)
+        }
+    }
+
+    @Test
+    fun unaTramaMayorQueElMaximoCortaLaConexion() = runBlocking {
+        Peer().use { peer ->
+            connectPresenter(peer)
+            peer.writeRawHeader(Protocol.MAX_FRAME + 1, Protocol.TYPE_CMD)
+            awaitState(ConnectionState.DISCONNECTED)
+        }
+    }
+
     private suspend fun connectPresenter(peer: Peer) {
         manager.attachLink(peer.link, isServer = true)
         peer.writeFrame(Protocol.TYPE_HELLO, json.encodeToString(HelloMessage()))
@@ -287,6 +359,11 @@ class ConnectionReadinessTest {
                 if (receivedType == type) return payload
             }
             throw AssertionError("No se recibió la trama $type")
+        }
+
+        fun writeRawHeader(length: Int, type: Int) {
+            output.write(Frames.header(length, type))
+            output.flush()
         }
 
         fun writeFrame(type: Int, payload: String) = writeFrame(type, payload.encodeToByteArray())

@@ -96,6 +96,17 @@ señal pero en negro, *Cerrar* corta la señal (el proyector mostrará su aviso 
 **Copia de seguridad**: exporta el catálogo antes de desinstalar la app o cambiar de teléfono.
 Las canciones que creas o editas viven solo en este teléfono.
 
+**Si el catálogo no se puede leer**: en la lista de canciones aparece «No se pudo leer el
+catálogo guardado.» con dos botones. **Restaurar copia** recupera el estado anterior al último
+guardado (solo aparece si hay copia). **Empezar de cero** vuelve a las canciones de fábrica y
+pierde tus canciones propias, tras pedir confirmación; el archivo dañado se conserva aparte.
+
+**Importar un catálogo** rechaza el archivo entero si es demasiado grande (más de 5 MB), tiene
+más de 5000 canciones, repite identificadores o trae una canción sin título.
+
+**Archivos**: no se admiten archivos de más de 150 MB ni quedarse con menos de 100 MB libres;
+el teléfono te dice el motivo.
+
 ## 6. Solución de problemas
 
 | Síntoma | Qué mirar |

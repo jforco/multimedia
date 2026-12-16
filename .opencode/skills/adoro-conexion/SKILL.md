@@ -13,7 +13,7 @@ Documento de referencia: `docs/PROTOCOLO.md` (léelo antes de cambiar nada). Có
 - El **presentador** es servidor RFCOMM (`listenUsingRfcommWithServiceRecord("Adoro", …)`) y
   fuente de verdad; el **remoto** es cliente y recibe `STATE`. El remoto nunca decide estado.
 - Trama: 4 bytes de longitud (big-endian) + 1 de tipo + payload JSON (salvo `FILE_CHUNK`).
-  Límite de 16 MiB por trama. Archivos: máx. 150 MB y 100 MB de espacio libre reservados (`ContentLimits`). No cambies los números de tipo ni los `wireName`.
+  Límite de 1 MiB por trama (`Protocol.MAX_FRAME`). Archivos: máx. 150 MB y 100 MB de espacio libre reservados (`ContentLimits`). No cambies los números de tipo ni los `wireName`.
 - Un comando nuevo se define **una sola vez** en `Command` (`wireName`, `wireArg`, `fromWire`)
   y se aplica en **un solo sitio**, `Command.applyTo`. `AppViewModel.dispatch` es la entrada
   desde la UI. No vuelvas a crear copias de la lógica en `ConnectionManager` o `ControlScreen`.

@@ -40,8 +40,8 @@ Informe final (texto):
 - Tabla: suite | tests | failures | errors.
 - Si hay fallos: nombre del test, mensaje y traza breve.
 - Build de release: ruta y tamaño del APK.
-- Totales esperados: 83 unitarias y 44 instrumentadas. Si difieren, dilo en el informe: el
-  agente principal debe actualizar AGENTS.md y `docs/DESARROLLO.md`.
+- Totales esperados: los de la cabecera de `PRUEBAS.md` (única fuente de los recuentos). Si
+  difieren, dilo en el informe: el agente principal actualiza esa cabecera.
 - Si fallan varios tests de `PresentationUiTest` con «No se encontró texto…», sospecha del
   emulador (ANR, IME frío): repite aislado y, si hace falta, `adb reboot` en caliente.
 - No uses el R36A; el emulador es `emulator-5554` (`Pixel_10_API_36`).

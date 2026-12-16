@@ -60,6 +60,13 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val catalogReadable: StateFlow<Boolean> = songRepository.catalogReadable
     val libraryReadable: StateFlow<Boolean> = contentRepository.indexReadable
 
+    /** Si hay una copia anterior del catálogo que se pueda restaurar. */
+    suspend fun hasCatalogBackup(): Boolean = withContext(Dispatchers.IO) { songRepository.hasBackup() }
+
+    suspend fun restoreCatalogBackup(): Boolean = withContext(Dispatchers.IO) { songRepository.restoreBackup() }
+
+    suspend fun resetCatalogToFactory(): Boolean = withContext(Dispatchers.IO) { songRepository.resetToFactory() }
+
     /**
      * Estado de la conexión reunido en un solo flujo. Las pantallas ya no
      * recogen cinco o seis flujos del `ConnectionManager`.

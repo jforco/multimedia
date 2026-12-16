@@ -102,6 +102,7 @@ esté visible. Al dejar de ser presentador se cierra el servidor RFCOMM.
 | Ajustes | DataStore Preferences (`SettingsRepository`) | rol, fondo, formato de proyector, tamaño de texto, reconexión, teclas de volumen, guía vista, reposo |
 | Catálogo | `filesDir/songs/catalog.json` (`SongCatalog`, `AtomicFile`) | siembra desde `assets/songs/default.json` (160 canciones); `ignoreUnknownKeys`. Guarda `factoryRevision`: si el asset trae una mayor, `FactoryMerge` añade las canciones de fábrica nuevas y renueva las no tocadas (`updatedAt == 0`); nunca pisa las editadas ni las propias |
 | Archivos importados | `filesDir/content/<uuid>/<nombre>` + `filesDir/content/index.json` | una sola copia por SHA‑256 (`ContentRepository`) |
+| Copia del catálogo | `filesDir/songs/catalog.backup.json` (y `catalog.corrupt.json` si hubo que apartar uno ilegible) | cada guardado copia antes el archivo anterior, **solo si ese se leyó bien**. No puede llamarse `catalog.json.bak`: `AtomicFile` usa ese nombre y lo renombraría sobre el catálogo |
 | Logo de reposo | `filesDir/idle/` | se copia para que no caduque el permiso del selector |
 | Miniaturas | `cacheDir/thumbnails/<id>_<n>.jpg` | JPEG ≤ 480 px; recuperables |
 | Recepción de archivos | `cacheDir/incoming/` | parciales hasta completar la transferencia |
@@ -112,6 +113,10 @@ esté visible. Al dejar de ser presentador se cierra el servidor RFCOMM.
 - `android:allowBackup="true"`.
 - **Deduplicación**: al importar o recibir un archivo se calcula su SHA‑256 (`util/Hashing`);
   si ya existe, se reutiliza.
+- **Importar un catálogo** (`CatalogValidator`): máx. 5 MB, 5000 canciones, ids únicos y
+  campos acotados; formato de una versión más nueva se rechaza. Se acepta **entero o nada**.
+- **Catálogo ilegible**: la portada ofrece «Restaurar copia» (si hay) o «Empezar de cero»
+  (catálogo de fábrica; el archivo dañado se conserva en `catalog.corrupt.json`).
 - **Límites** (`data/content/ContentLimits`): 150 MB por archivo y 100 MB de espacio libre
   reservados. Valen al importar y al recibir por Bluetooth (ver `docs/PROTOCOLO.md`).
 
@@ -119,9 +124,12 @@ esté visible. Al dejar de ser presentador se cierra el servidor RFCOMM.
 
 Resumen; el detalle está en [PROTOCOLO.md](PROTOCOLO.md).
 
-- `ConnectionManager` (≈1100 líneas) mantiene el estado (`ConnectionState`), el servidor
+- `ConnectionManager` (≈830 líneas) mantiene el estado (`ConnectionState`), el servidor
   RFCOMM (presentador), la conexión (remoto), la reconexión con espera creciente, el
-  keep-alive, las miniaturas y las transferencias.
+  keep-alive y las miniaturas. La **transferencia de archivos** vive en `FileTransfer`
+  (≈390 líneas, interna): recibe las tramas que le reparte el manager y le pide prestado el
+  envío, el enlace actual y el estado; no conoce Bluetooth. `ConnectionManager` conserva la
+  misma superficie pública (`sendFile`, `incoming`, `transferProgress`, `transferError`).
 - La UI no lo toca directamente: usa `AppViewModel` y la fachada `ui/ConnectionUi.kt`
   (`vm.connection`), con `vm.sendFile`, `vm.connectTo`, `vm.disconnect`, `vm.cancelReconnect`.
 - `LoopbackSelfTest` ejecuta el protocolo completo entre dos `ConnectionManager` sobre un
@@ -164,5 +172,5 @@ deben añadir. Detalle en `.opencode/skills/adoro-catalogo/SKILL.md`.
 | `ui/{screens,components}` | Pantallas y componentes Compose, `AppViewModel` |
 | `util` | Hash, formato, pantallas, archivos atómicos |
 
-Los archivos más grandes son `ConnectionManager` (≈1100 líneas) y `ControlScreen`
-(≈850): son los que más cuesta tocar con seguridad.
+Los archivos más grandes son `ConnectionManager` (≈830 líneas) y `ControlScreen`
+(≈550; sus diálogos están en `ControlDialogs.kt`): son los que más cuesta tocar con seguridad.

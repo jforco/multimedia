@@ -17,8 +17,8 @@ Guía para quien modifica Adoro. Las reglas y trampas resumidas para agentes de 
 Las versiones de las dependencias están en `gradle/libs.versions.toml`. Gradle usa caché de
 configuración y de compilación (`gradle.properties`).
 
-> El proyecto es un repositorio git (rama `main`, `core.autocrlf=false`) **sin commits aún**:
-> el primer commit lo hace el responsable del proyecto. `.gitignore` excluye `keystore*`,
+> El proyecto es un repositorio git (rama `main`, `core.autocrlf=false`, sin remoto); los
+> commits los decide el responsable del proyecto. `.gitignore` excluye `keystore*`,
 > `local.properties`, `build/`, `.kotlin/` y `_snapshots/` (copias zip anteriores a git; no las
 > edites).
 
@@ -55,9 +55,9 @@ comprueba el APK de entrega.
 ## Pruebas
 
 ```powershell
-.\gradlew.bat :app:testDebugUnitTest                                    # 83 unitarias (JVM)
+.\gradlew.bat :app:testDebugUnitTest                                    # unitarias (JVM)
 $env:ANDROID_SERIAL="emulator-5554"
-.\gradlew.bat :app:connectedDebugAndroidTest                            # 44 instrumentadas
+.\gradlew.bat :app:connectedDebugAndroidTest                            # instrumentadas
 ```
 
 - Una sola clase: `:app:testDebugUnitTest --tests "com.frc.multimedia.connection.FramesTest"`.
@@ -90,8 +90,8 @@ $env:ANDROID_SERIAL="emulator-5554"
 ## Emulador
 
 - Referencia: AVD `Pixel_10_API_36` (Android 16, 1080×2424), normalmente `emulator-5554`.
-- Lánzalo **con ventana visible** (`Start-Process … -WindowStyle Normal`): oculto, la pantalla
-  se ve negra.
+- Cómo lanzarlo (ventana visible y `-gpu swiftshader_indirect`) y por qué: ver
+  [AGENTS.md](../AGENTS.md).
 - Proyector simulado: `adb shell settings put global overlay_display_devices 1920x1080/308`
   (y `settings delete global overlay_display_devices` para quitarlo).
 

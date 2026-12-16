@@ -25,7 +25,10 @@ Si este documento y el código discrepan, manda el código: corrige el documento
 ```
 
 - Cabecera de 5 bytes (`Protocol.HEADER`). `longitud` es el tamaño del payload.
-- El lector corta la conexión si `longitud < 0` o `longitud > 16 MiB`.
+- El lector corta la conexión si `longitud < 0` o `longitud > Protocol.MAX_FRAME` (**1 MiB**;
+  antes 16 MiB). Lo mayor que se envía es un trozo de archivo (64 KiB + cabecera) o una
+  miniatura JPEG en Base64 (decenas de KiB). Un extremo tampoco envía tramas mayores: las
+  descarta y lo registra. No cambia el formato, así que `Protocol.VERSION` sigue en 1.
 - Salvo los tipos binarios (`FILE_CHUNK`), el payload es **JSON UTF‑8** compacto
   (`AdoroJson.wire`, `kotlinx.serialization`).
 - Las escrituras se serializan con un mutex: una trama completa cada vez.

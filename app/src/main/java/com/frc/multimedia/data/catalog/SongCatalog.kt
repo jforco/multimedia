@@ -35,7 +35,25 @@ data class CatalogFile(
  */
 class SongCatalog(private val context: Context) {
 
-    private val catalogFile = AtomicFile(File(context.filesDir, "songs/catalog.json"))
+    private val catalogPath = File(context.filesDir, "songs/catalog.json")
+    private val catalogFile = AtomicFile(catalogPath)
+
+    /**
+     * Copia del último catálogo que se pudo leer, anterior al último guardado.
+     * Ojo: no puede llamarse `catalog.json.bak`, porque `AtomicFile` usa ese
+     * nombre para su propia recuperación y lo renombraría sobre el catálogo.
+     */
+    private val backupPath = File(catalogPath.parentFile, "catalog.backup.json")
+
+    /** El archivo dañado se aparta aquí antes de restaurar o empezar de cero. */
+    private val corruptPath = File(catalogPath.parentFile, "catalog.corrupt.json")
+
+    /**
+     * Si el archivo en disco se leyó bien o lo escribimos nosotros. Solo
+     * entonces se copia a la copia antes de sobrescribirlo: nunca se guarda
+     * como copia un archivo ilegible.
+     */
+    private var knownGood = false
 
     /** Catálogo de fábrica de los assets (se lee una vez por instancia). */
     private val factory: CatalogFile? by lazy { loadDefaultFromAssets() }
@@ -48,9 +66,11 @@ class SongCatalog(private val context: Context) {
         val stored = try {
             catalogFile.readTextOrNull()?.let { AdoroJson.storage.decodeFromString<CatalogFile>(it) }
         } catch (e: Exception) {
+            knownGood = false
             throw IOException("No se pudo leer el catálogo guardado.", e)
         }
         if (stored != null) {
+            knownGood = true
             savedRevision = stored.factoryRevision
             return mergeFactoryIfNewer(stored)
         }
@@ -89,10 +109,77 @@ class SongCatalog(private val context: Context) {
     }
 
     private fun write(songs: List<Song>, revision: Int) {
+        if (knownGood && catalogPath.exists()) backUpCurrent()
         catalogFile.writeText(
             AdoroJson.storage.encodeToString(CatalogFile(factoryRevision = revision, songs = songs))
         )
         savedRevision = revision
+        knownGood = true
+    }
+
+    /** Copia el catálogo actual a `catalog.backup.json`; un fallo aquí no impide guardar. */
+    private fun backUpCurrent() {
+        try {
+            catalogPath.copyTo(backupPath, overwrite = true)
+        } catch (e: Exception) {
+            Log.w(TAG, "No se pudo copiar el catálogo a catalog.backup.json", e)
+        }
+    }
+
+    /** Si hay una copia anterior que se pueda leer y pasa la validación. */
+    @Synchronized
+    fun hasBackup(): Boolean = readBackup() != null
+
+    private fun readBackup(): CatalogFile? = try {
+        if (!backupPath.exists()) null
+        else AdoroJson.storage.decodeFromString<CatalogFile>(backupPath.readText())
+            .takeIf { CatalogValidator.validate(it) == null }
+    } catch (e: Exception) {
+        null
+    }
+
+    /**
+     * Recupera la copia anterior. El archivo dañado no se borra: queda como
+     * `catalog.corrupt.json` por si hay que rescatar algo a mano.
+     */
+    @Synchronized
+    fun restoreBackup(): Boolean {
+        val backup = readBackup() ?: return false
+        return try {
+            setCorruptAside()
+            // No hay un catálogo legible en disco: no se copia nada a la copia.
+            knownGood = false
+            write(backup.songs, backup.factoryRevision)
+            true
+        } catch (e: Exception) {
+            Log.e(TAG, "No se pudo restaurar la copia del catálogo", e)
+            false
+        }
+    }
+
+    /**
+     * Empieza de cero con el catálogo de fábrica. Se pierden las canciones
+     * propias del archivo dañado, que se conserva como `catalog.corrupt.json`.
+     */
+    @Synchronized
+    fun resetToFactory(): Boolean {
+        val seeded = factory?.songs.orEmpty()
+        if (seeded.isEmpty()) return false
+        return try {
+            setCorruptAside()
+            catalogFile.delete()
+            knownGood = false
+            savedRevision = null
+            load()
+            true
+        } catch (e: Exception) {
+            Log.e(TAG, "No se pudo reiniciar el catálogo", e)
+            false
+        }
+    }
+
+    private fun setCorruptAside() {
+        if (catalogPath.exists()) catalogPath.copyTo(corruptPath, overwrite = true)
     }
 
     /**
@@ -131,9 +218,18 @@ class SongCatalog(private val context: Context) {
     @Synchronized
     fun importFrom(uri: Uri, overwrite: Boolean): ImportResult {
         return try {
-            val text = context.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() }
+            val bytes = context.contentResolver.openInputStream(uri)?.use { readBounded(it) }
                 ?: return ImportResult(0, 0, "No se pudo leer el archivo")
-            val imported = AdoroJson.storage.decodeFromString<CatalogFile>(text).songs
+            if (bytes.size > CatalogValidator.MAX_FILE_BYTES) {
+                return ImportResult(0, 0, "El archivo es demasiado grande (máximo ${CatalogValidator.MAX_FILE_BYTES / (1024 * 1024)} MB).")
+            }
+            val file = try {
+                AdoroJson.storage.decodeFromString<CatalogFile>(bytes.decodeToString())
+            } catch (e: Exception) {
+                return ImportResult(0, 0, "El archivo no es un catálogo de Adoro válido.")
+            }
+            CatalogValidator.validate(file)?.let { return ImportResult(0, 0, it) }
+            val imported = file.songs
             val current = load().toMutableList()
             var added = 0
             var updated = 0
@@ -154,6 +250,18 @@ class SongCatalog(private val context: Context) {
         } catch (e: Exception) {
             ImportResult(0, 0, e.message ?: "Error al importar")
         }
+    }
+
+    /** Lee como mucho un byte más que el máximo, para detectar el exceso sin cargarlo entero. */
+    private fun readBounded(input: java.io.InputStream): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        val buffer = ByteArray(64 * 1024)
+        while (out.size() <= CatalogValidator.MAX_FILE_BYTES) {
+            val read = input.read(buffer)
+            if (read < 0) break
+            out.write(buffer, 0, read)
+        }
+        return out.toByteArray()
     }
 
     data class ImportResult(val added: Int, val updated: Int, val error: String?)

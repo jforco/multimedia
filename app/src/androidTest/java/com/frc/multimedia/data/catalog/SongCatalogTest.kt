@@ -10,6 +10,7 @@ import com.frc.multimedia.core.model.Song
 import kotlinx.serialization.encodeToString
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -113,6 +114,88 @@ class SongCatalogTest {
         assertEquals("Mía", loaded.first { it.id == "user-1" }.title)
         // Una segunda lectura ya no vuelve a fusionar.
         assertEquals(161, SongCatalog(context).load().size)
+    }
+
+    private fun catalogFileOnDisk() = File(directory, "songs/catalog.json")
+
+    @Test
+    fun cadaGuardadoDejaUnaCopiaDelCatalogoAnterior() {
+        catalog.save(listOf(song("a", "Primera")))
+        catalog.addOrUpdate(song("b", "Segunda", "002"))
+        // La copia es el estado previo al último guardado.
+        assertTrue(catalog.hasBackup())
+        catalogFileOnDisk().writeText("{ilegible")
+        assertTrue(catalog.restoreBackup())
+        assertEquals(listOf("a"), SongCatalog(context).load().map { it.id })
+    }
+
+    @Test
+    fun restaurarConservaElArchivoDanadoAparte() {
+        catalog.save(listOf(song("a", "Primera")))
+        catalog.addOrUpdate(song("b", "Segunda", "002"))
+        catalogFileOnDisk().writeText("{ilegible")
+        assertTrue(catalog.restoreBackup())
+        assertEquals("{ilegible", File(directory, "songs/catalog.corrupt.json").readText())
+    }
+
+    @Test
+    fun unArchivoIlegibleNuncaSustituyeALaCopia() {
+        catalog.save(listOf(song("a", "Primera")))
+        catalog.addOrUpdate(song("b", "Segunda", "002"))
+        catalogFileOnDisk().writeText("{ilegible")
+        // Una instancia nueva no puede leerlo: no debe escribir nada ni tocar la copia.
+        val fresh = SongCatalog(context)
+        assertTrue(runCatching { fresh.load() }.isFailure)
+        assertTrue(fresh.hasBackup())
+        assertEquals("{ilegible", catalogFileOnDisk().readText())
+    }
+
+    @Test
+    fun sinCopiaNoSePuedeRestaurar() {
+        assertFalse(catalog.hasBackup())
+        assertFalse(catalog.restoreBackup())
+    }
+
+    @Test
+    fun empezarDeCeroSiembraLaFabricaYGuardaElDanado() {
+        catalog.save(listOf(song("a", "Propia")))
+        catalogFileOnDisk().writeText("{ilegible")
+        val fresh = SongCatalog(context)
+        assertTrue(fresh.resetToFactory())
+        assertEquals(160, fresh.load().size)
+        assertEquals("{ilegible", File(directory, "songs/catalog.corrupt.json").readText())
+    }
+
+    private fun importFile(text: String): SongCatalog.ImportResult {
+        val file = File(context.cacheDir, "import-${System.nanoTime()}.json")
+        file.writeText(text)
+        return catalog.importFrom(Uri.fromFile(file), overwrite = true)
+    }
+
+    @Test
+    fun importarRechazaElArchivoEnteroSiUnaCancionNoEsValida() {
+        catalog.save(listOf(song("a", "Alabado")))
+        val bad = AdoroJson.storage.encodeToString(
+            CatalogFile(songs = listOf(song("b", "Buena", "002"), song("c", "   ", "003")))
+        )
+        val result = importFile(bad)
+        assertTrue(result.error != null)
+        // No se añadió ni la canción buena.
+        assertEquals(listOf("a"), catalog.load().map { it.id })
+    }
+
+    @Test
+    fun importarRechazaIdentificadoresRepetidos() {
+        val dup = AdoroJson.storage.encodeToString(
+            CatalogFile(songs = listOf(song("x", "Uno"), song("x", "Dos", "002")))
+        )
+        assertTrue(importFile(dup).error!!.contains("repetido"))
+    }
+
+    @Test
+    fun importarRechazaUnArchivoDemasiadoGrande() {
+        val huge = "x".repeat(CatalogValidator.MAX_FILE_BYTES + 10)
+        assertTrue(importFile(huge).error!!.contains("demasiado grande"))
     }
 
     @Test

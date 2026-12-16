@@ -7,7 +7,6 @@ import android.bluetooth.BluetoothServerSocket
 import android.bluetooth.BluetoothSocket
 import android.content.Context
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import android.util.Base64
 import android.util.Log
@@ -22,14 +21,10 @@ import com.frc.multimedia.core.model.ImportedFile
 import com.frc.multimedia.core.model.ProjectionContent
 import com.frc.multimedia.data.catalog.SongRepository
 import com.frc.multimedia.data.content.ContentRepository
-import com.frc.multimedia.data.content.ContentLimits
-import com.frc.multimedia.data.content.ContentRejectedException
 import com.frc.multimedia.data.projection.ProjectionState
 import com.frc.multimedia.data.projection.applyTo
 import com.frc.multimedia.data.thumbnail.ThumbnailStore
-import com.frc.multimedia.util.sha256
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -37,16 +32,12 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
@@ -54,14 +45,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.encodeToString
-import java.io.File
 import java.io.InputStream
 import java.io.IOException
-import java.io.RandomAccessFile
 import java.util.UUID
-import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Gestiona la conexión Bluetooth entre el presentador y el control remoto.
@@ -80,10 +67,6 @@ class ConnectionManager(
     private val adapter: BluetoothAdapter? = BluetoothAdapter.getDefaultAdapter()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val writeMutex = Mutex()
-    private val ackLock = Any()
-    private val transferAcks = mutableMapOf<String, TransferAck>()
-    private val readyWaiters = mutableMapOf<String, CompletableDeferred<FileReadyMessage>>()
-    private val doneWaiters = mutableMapOf<String, CompletableDeferred<FileDoneMessage>>()
     private val thumbLock = Any()
     private var lastThumbKey: String? = null
 
@@ -129,16 +112,13 @@ class ConnectionManager(
     private val _isPresenter = MutableStateFlow(false)
     val isPresenter: StateFlow<Boolean> = _isPresenter.asStateFlow()
 
-    private val _transferProgress = MutableStateFlow<Map<String, Float>>(emptyMap())
-    val transferProgress: StateFlow<Map<String, Float>> = _transferProgress.asStateFlow()
+    val transferProgress: StateFlow<Map<String, Float>> get() = fileTransfer.transferProgress
 
     /** Progreso de los archivos que llegan al presentador. */
-    private val _incoming = MutableStateFlow<List<IncomingUi>>(emptyList())
-    val incoming: StateFlow<List<IncomingUi>> = _incoming.asStateFlow()
+    val incoming: StateFlow<List<IncomingUi>> get() = fileTransfer.incoming
 
     /** Avisos de fallo (transferencias, errores) para mostrar en la interfaz. */
-    private val _transferError = MutableSharedFlow<String>(extraBufferCapacity = 4)
-    val transferError: SharedFlow<String> = _transferError.asSharedFlow()
+    val transferError: SharedFlow<String> get() = fileTransfer.transferError
 
     /** Texto del reintento de conexión (control remoto). */
     private val _reconnectMessage = MutableStateFlow<String?>(null)
@@ -177,11 +157,20 @@ class ConnectionManager(
     @Volatile
     private var shuttingDown = false
 
+    private val fileTransfer = FileTransfer(
+        context = context,
+        scope = scope,
+        contentRepository = contentRepository,
+        send = { type, payload, target -> send(type, payload, target) },
+        currentLink = { link },
+        isConnected = { _state.value == ConnectionState.CONNECTED },
+        selectFile = { fileId -> sendCommand(Command.SelectFile(fileId)) }
+    )
+
     private var readerJob: Job? = null
     private var handshakeJob: Job? = null
     private var keepAliveJob: Job? = null
     private var stateObserverJob: Job? = null
-    private val incomingTransfers = ConcurrentHashMap<String, IncomingTransfer>()
 
     // ------------------------------------------------------------------
     // Roles y servidor
@@ -341,15 +330,7 @@ class ConnectionManager(
         keepAliveJob = null
         previousLink?.close()
         _remoteDevice.value = null
-        incomingTransfers.values.forEach { it.temp.delete() }
-        incomingTransfers.clear()
-        _incoming.value = emptyList()
-        synchronized(ackLock) {
-            val disconnected = IOException("Se perdió la conexión")
-            readyWaiters.values.forEach { it.completeExceptionally(disconnected) }
-            doneWaiters.values.forEach { it.completeExceptionally(disconnected) }
-            transferAcks.values.forEach { it.interrupt() }
-        }
+        fileTransfer.onDisconnected()
         _state.value = if (simulatedRemote) ConnectionState.CONNECTED else finalState
         if (bluetoothEnabled && _isPresenter.value && !shuttingDown) {
             scope.launch {
@@ -470,6 +451,11 @@ class ConnectionManager(
 
     private suspend fun send(type: Int, payload: ByteArray, target: Link? = link): Boolean {
         val current = target ?: return false
+        if (!Frames.isValidLength(payload.size)) {
+            // El otro extremo cortaría la conexión: mejor no enviarla.
+            Log.e("AdoroConnection", "Trama de tipo $type descartada: ${payload.size} bytes superan el máximo")
+            return false
+        }
         try {
             return withContext(Dispatchers.IO) {
                 writeMutex.withLock {
@@ -687,7 +673,7 @@ class ConnectionManager(
                     if (header.size < Protocol.HEADER) break
                     val length = Frames.readInt(header, 0)
                     val type = header[4].toInt() and 0xFF
-                    if (length < 0 || length > 16 * 1024 * 1024) break
+                    if (!Frames.isValidLength(length)) break
                     val payload = readFully(input, length)
                     if (payload.size < length) break
                     handleMessage(current, type, payload)
@@ -726,26 +712,24 @@ class ConnectionManager(
             }
             Protocol.TYPE_FILE_OFFER -> if (_isPresenter.value) {
                 runCatching { json.decodeFromString<FileOfferMessage>(payload.decodeToString()) }
-                    .getOrNull()?.let { handleFileOffer(it) }
+                    .getOrNull()?.let { fileTransfer.handleOffer(it) }
             }
-            Protocol.TYPE_FILE_CHUNK -> if (_isPresenter.value) handleFileChunk(payload)
+            Protocol.TYPE_FILE_CHUNK -> if (_isPresenter.value) fileTransfer.handleChunk(payload)
             Protocol.TYPE_FILE_ACK -> if (!_isPresenter.value) {
                 runCatching { json.decodeFromString<FileAckMessage>(payload.decodeToString()) }
-                    .getOrNull()?.let { message ->
-                        synchronized(ackLock) { transferAcks[message.transferId] }?.update(message.offset)
-                    }
+                    .getOrNull()?.let { fileTransfer.handleAck(it) }
             }
             Protocol.TYPE_FILE_END -> if (_isPresenter.value) {
                 runCatching { json.decodeFromString<FileEndMessage>(payload.decodeToString()) }
-                    .getOrNull()?.let { handleFileEnd(it) }
+                    .getOrNull()?.let { fileTransfer.handleEnd(it) }
             }
             Protocol.TYPE_FILE_ABORT -> if (_isPresenter.value) {
                 runCatching { json.decodeFromString<FileEndMessage>(payload.decodeToString()) }
-                    .getOrNull()?.let { handleFileAbort(it) }
+                    .getOrNull()?.let { fileTransfer.handleAbort(it) }
             }
             Protocol.TYPE_FILE_DONE -> if (!_isPresenter.value) {
                 runCatching { json.decodeFromString<FileDoneMessage>(payload.decodeToString()) }
-                    .getOrNull()?.let { handleFileDone(it) }
+                    .getOrNull()?.let { fileTransfer.handleDone(it) }
             }
             Protocol.TYPE_THUMB -> if (!_isPresenter.value) {
                 runCatching { json.decodeFromString<ThumbMessage>(payload.decodeToString()) }
@@ -760,12 +744,9 @@ class ConnectionManager(
             }
             Protocol.TYPE_FILE_READY -> if (!_isPresenter.value) {
                 runCatching { json.decodeFromString<FileReadyMessage>(payload.decodeToString()) }
-                    .getOrNull()?.let { message ->
-                        val waiter = synchronized(ackLock) { readyWaiters[message.transferId] }
-                        waiter?.complete(message)
-                    }
+                    .getOrNull()?.let { fileTransfer.handleReady(it) }
             }
-            Protocol.TYPE_ERROR -> if (!_isPresenter.value) _transferError.tryEmit(payload.decodeToString())
+            Protocol.TYPE_ERROR -> if (!_isPresenter.value) fileTransfer.reportError(payload.decodeToString())
         }
     }
 
@@ -809,271 +790,10 @@ class ConnectionManager(
     }
 
     // ------------------------------------------------------------------
-    // Transferencia de archivos (remoto -> presentador)
+    // Transferencia de archivos: ver FileTransfer
     // ------------------------------------------------------------------
 
-    fun sendFile(file: ImportedFile) {
-        val source = File(file.path)
-        val target = link
-        if (target == null || _state.value != ConnectionState.CONNECTED || !source.isFile) {
-            _transferError.tryEmit("No se pudo enviar «${file.name}». Comprueba el archivo y la conexión.")
-            return
-        }
-        val transferId = UUID.randomUUID().toString()
-        _transferProgress.update { it + (transferId to 0f) }
-        scope.launch {
-            val readyWaiter = CompletableDeferred<FileReadyMessage>()
-            val doneWaiter = CompletableDeferred<FileDoneMessage>()
-            val total = source.length()
-            val tracker = TransferAck(total)
-            synchronized(ackLock) {
-                readyWaiters[transferId] = readyWaiter
-                doneWaiters[transferId] = doneWaiter
-                transferAcks[transferId] = tracker
-            }
-            suspend fun sendTransfer(type: Int, payload: ByteArray) {
-                if (!send(type, payload, target)) throw IOException("Se perdió la conexión")
-            }
-            try {
-                if (total > ContentLimits.MAX_FILE_BYTES) throw IOException(ContentLimits.tooLargeMessage)
-                val hash = hashOf(file)
-                if (hash.isBlank() || total <= 0) throw IOException("No se pudo leer el archivo")
-                sendTransfer(
-                    Protocol.TYPE_FILE_OFFER,
-                    json.encodeToString(
-                        FileOfferMessage(
-                            transferId = transferId,
-                            name = file.name,
-                            type = file.type,
-                            size = total,
-                            slideCount = file.slideCount,
-                            hash = hash
-                        )
-                    ).toByteArray()
-                )
-
-                // El presentador responde: si ya tiene ese archivo, no hay que
-                // enviarlo por Bluetooth (ahorra tiempo y evita duplicados).
-                val ready = withTimeoutOrNull(2500) { readyWaiter.await() }
-                if (ready != null && !ready.ready) {
-                    if (link === target) ready.fileId?.let { sendCommand(Command.SelectFile(it)) }
-                    return@launch
-                }
-
-                // Se envían varios trozos antes de esperar el acuse: la radio
-                // Bluetooth va mucho más rápido así con archivos grandes.
-                RandomAccessFile(source, "r").use { input ->
-                    val buffer = ByteArray(Protocol.CHUNK_SIZE)
-                    var offset = 0L
-                    var attempts = 0
-                    while (isActive && offset < total) {
-                        val windowEnd = minOf(offset + Protocol.WINDOW_BYTES, total)
-                        while (isActive && offset < windowEnd) {
-                            val read = input.read(buffer, 0, minOf(buffer.size.toLong(), windowEnd - offset).toInt())
-                            if (read <= 0) throw IOException("El archivo cambió durante el envío")
-                            sendTransfer(
-                                Protocol.TYPE_FILE_CHUNK,
-                                encodeChunk(transferId, offset, buffer, read)
-                            )
-                            offset += read
-                        }
-                        val sent = offset
-                        val confirmed = withTimeoutOrNull(20_000) { tracker.await(sent) } ?: false
-                        if (!confirmed) {
-                            attempts++
-                            if (attempts > 3) throw IOException("El presentador dejó de responder")
-                            val resume = tracker.confirmed
-                            if (resume < sent) {
-                                offset = resume.coerceAtLeast(0)
-                                input.seek(offset)
-                                delay(400)
-                            }
-                        } else {
-                            attempts = 0
-                            _transferProgress.update { it + (transferId to (sent.toFloat() / total)) }
-                        }
-                    }
-                }
-                sendTransfer(
-                    Protocol.TYPE_FILE_END,
-                    json.encodeToString(FileEndMessage(transferId)).toByteArray()
-                )
-                val done = withTimeoutOrNull(20_000) { doneWaiter.await() }
-                    ?: throw IOException("El presentador no confirmó el archivo")
-                if (!done.success || done.fileId == null) throw IOException(done.error ?: "No se pudo recibir el archivo")
-                if (link === target) sendCommand(Command.SelectFile(done.fileId))
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
-                _transferError.tryEmit("No se pudo enviar «${file.name}». ${e.message ?: "Inténtalo otra vez."}")
-                send(Protocol.TYPE_FILE_ABORT, json.encodeToString(FileEndMessage(transferId)).toByteArray(), target)
-            } finally {
-                synchronized(ackLock) {
-                    transferAcks.remove(transferId)
-                    readyWaiters.remove(transferId)
-                    doneWaiters.remove(transferId)
-                }
-                _transferProgress.update { it - transferId }
-            }
-        }
-    }
-
-    private fun handleFileOffer(msg: FileOfferMessage) {
-        val target = link ?: return
-        val offeredType = ContentType.fromWire(msg.type)
-        if (msg.transferId.length !in 1..128 || msg.size <= 0 || offeredType == null ||
-            (msg.hash.isNotEmpty() && !msg.hash.matches(Regex("[0-9a-fA-F]{64}")))) {
-            sendFileDone(FileDoneMessage(msg.transferId, false, null, "La oferta de archivo no es válida"), target)
-            return
-        }
-        // Tamaño y espacio: se rechaza antes de recibir un solo byte. Se cuenta
-        // el doble porque el archivo pasa por la caché y luego se copia a la biblioteca.
-        // (Si ya lo tiene, no hace falta sitio: se resuelve justo debajo.)
-        val alreadyHave = contentRepository.byHash(msg.hash)
-            ?.takeIf { it.contentType == offeredType && it.size == msg.size }
-        if (alreadyHave == null) {
-            val rejection = ContentLimits.rejectionFor(msg.size, context.cacheDir, copies = 2)
-            if (rejection != null) {
-                sendFileDone(FileDoneMessage(msg.transferId, false, null, rejection), target)
-                return
-            }
-        }
-        // Si el presentador ya tiene ese contenido, no se acepta la transferencia.
-        val existing = contentRepository.byHash(msg.hash)?.takeIf { it.contentType == offeredType && it.size == msg.size }
-        if (existing != null) {
-            scope.launch {
-                send(
-                    Protocol.TYPE_FILE_READY,
-                    json.encodeToString(
-                        FileReadyMessage(msg.transferId, ready = false, fileId = existing.id)
-                    ).toByteArray(), target
-                )
-            }
-            return
-        }
-        val dir = File(context.cacheDir, "incoming").apply { mkdirs() }
-        val temp = try {
-            File.createTempFile("transfer-", ".tmp", dir)
-        } catch (e: IOException) {
-            sendFileDone(FileDoneMessage(msg.transferId, false, null, "No se pudo preparar la recepción"), target)
-            return
-        }
-        val transfer = IncomingTransfer(temp, msg, target)
-        incomingTransfers.put(msg.transferId, transfer)?.temp?.delete()
-        _incoming.update { list ->
-            list.filterNot { it.transferId == msg.transferId } + IncomingUi(msg.transferId, msg.name, msg.size, 0f)
-        }
-        if (link !== target) {
-            removeIncoming(msg.transferId)?.temp?.delete()
-            return
-        }
-        scope.launch {
-            send(
-                Protocol.TYPE_FILE_READY,
-                json.encodeToString(FileReadyMessage(msg.transferId, ready = true)).toByteArray(), target
-            )
-        }
-    }
-
-    /** Hash del contenido de un archivo (calculado solo si falta). */
-    private fun hashOf(file: ImportedFile): String {
-        if (file.hash.isNotBlank()) return file.hash
-        val source = File(file.path)
-        val hash = sha256(source) ?: return ""
-        contentRepository.updateHash(file.id, hash, source.length())
-        return hash
-    }
-
-    private fun handleFileChunk(payload: ByteArray) {
-        val chunk = Frames.decodeChunk(payload) ?: return
-        val transferId = chunk.transferId
-        val offset = chunk.offset
-        val data = chunk.data
-        val transfer = incomingTransfers[transferId] ?: return
-        try {
-            if (offset > transfer.received || offset > transfer.offer.size - data.size) {
-                throw IOException("El fragmento está fuera del archivo")
-            }
-            val end = offset + data.size
-            if (offset == transfer.received) {
-                RandomAccessFile(transfer.temp, "rw").use { raf ->
-                    raf.seek(offset)
-                    raf.write(data)
-                }
-                transfer.received = end
-            } else if (end > transfer.received) {
-                throw IOException("El fragmento se solapa con datos ya recibidos")
-            }
-            val received = transfer.received
-            _incoming.update { list ->
-                list.map { if (it.transferId == transferId) it.copy(progress = received.toFloat() / transfer.offer.size) else it }
-            }
-            scope.launch {
-                send(
-                    Protocol.TYPE_FILE_ACK,
-                    json.encodeToString(FileAckMessage(transferId, received)).toByteArray(), transfer.link
-                )
-            }
-        } catch (e: Exception) {
-            removeIncoming(transferId)?.temp?.delete()
-            val message = "No se pudo recibir «${transfer.offer.name}»."
-            _transferError.tryEmit(message)
-            sendFileDone(FileDoneMessage(transferId, false, null, message), transfer.link)
-        }
-    }
-
-    private fun handleFileEnd(msg: FileEndMessage) {
-        val transfer = removeIncoming(msg.transferId) ?: return
-        var rejection: String? = null
-        val imported = try {
-            if (transfer.received == transfer.offer.size && transfer.temp.length() == transfer.offer.size) {
-                contentRepository.importFrom(
-                    Uri.fromFile(transfer.temp), transfer.offer.name, transfer.offer.type, transfer.offer.hash
-                )
-            } else {
-                null
-            }
-        } catch (e: ContentRejectedException) {
-            rejection = e.message
-            null
-        } finally {
-            transfer.temp.delete()
-        }
-        val error = if (imported == null) {
-            rejection ?: "El archivo recibido está incompleto o no se pudo abrir."
-        } else null
-        if (error != null) _transferError.tryEmit(error)
-        sendFileDone(FileDoneMessage(msg.transferId, imported != null, imported?.id, error), transfer.link)
-    }
-
-    private fun removeIncoming(transferId: String): IncomingTransfer? {
-        _incoming.update { list -> list.filterNot { it.transferId == transferId } }
-        return incomingTransfers.remove(transferId)
-    }
-
-    private fun sendFileDone(done: FileDoneMessage, target: Link) {
-        scope.launch { send(Protocol.TYPE_FILE_DONE, json.encodeToString(done).toByteArray(), target) }
-    }
-
-    private fun handleFileAbort(msg: FileEndMessage) {
-        val transfer = removeIncoming(msg.transferId)
-        transfer?.temp?.delete()
-        if (transfer != null) {
-            _transferError.tryEmit("El remoto canceló el envío de «${transfer.offer.name}».")
-        }
-    }
-
-    private fun handleFileDone(msg: FileDoneMessage) {
-        synchronized(ackLock) {
-            doneWaiters[msg.transferId]?.complete(msg)
-            if (!msg.success) {
-                readyWaiters[msg.transferId]?.completeExceptionally(IOException(msg.error ?: "No se pudo recibir el archivo"))
-                transferAcks[msg.transferId]?.interrupt()
-            }
-        }
-    }
-
-    private fun encodeChunk(transferId: String, offset: Long, data: ByteArray, length: Int): ByteArray =
-        Frames.encodeChunk(transferId, offset, data, length)
+    fun sendFile(file: ImportedFile) = fileTransfer.sendFile(file)
 
     // ------------------------------------------------------------------
     // Utilidades
@@ -1107,35 +827,6 @@ class ConnectionManager(
         } else true
     }
 
-    private data class IncomingTransfer(
-        val temp: File,
-        val offer: FileOfferMessage,
-        val link: Link,
-        var received: Long = 0
-    )
 
-    /** Control de acuses de recibo de una transferencia en curso. */
-    private class TransferAck(private val total: Long) {
-        private val acked = MutableStateFlow(0L)
 
-        fun update(offset: Long) {
-            acked.update { current -> if (current >= 0 && offset > current && offset <= total) offset else current }
-        }
-
-        fun interrupt() { acked.value = -1L }
-        val confirmed: Long get() = acked.value
-
-        suspend fun await(target: Long): Boolean {
-            if (acked.first { it < 0 || it >= target } < 0) throw IOException("El envío se interrumpió")
-            return true
-        }
-    }
-
-    /** Estado de un archivo que está llegando al presentador (para la UI). */
-    data class IncomingUi(
-        val transferId: String,
-        val name: String,
-        val size: Long,
-        val progress: Float
-    )
 }

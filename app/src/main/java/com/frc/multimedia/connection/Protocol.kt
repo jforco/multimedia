@@ -26,6 +26,14 @@ object Protocol {
     const val HEADER = 5
     const val CHUNK_SIZE = 64 * 1024
 
+    /**
+     * Payload máximo de una trama. Lo más grande que se envía es un trozo de
+     * archivo (64 KiB + cabecera) o una miniatura JPEG en Base64 (decenas de
+     * KiB); 1 MiB deja mucho margen y evita reservar memoria por una cabecera
+     * falsa o dañada.
+     */
+    const val MAX_FRAME = 1024 * 1024
+
     /** Datos en vuelo por transferencia (rendimiento sobre Bluetooth). */
     const val WINDOW_BYTES = 4 * CHUNK_SIZE
 }

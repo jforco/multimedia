@@ -1,11 +1,31 @@
 # Adoro — estado de pruebas
 
 Registro vivo de verificaciones (las tandas nuevas van **arriba**; ver skill `adoro-pruebas-md`).
-Totales actuales: **83 unitarias + 44 instrumentadas**. Contexto del proyecto en
+Totales actuales: **93 unitarias + 56 instrumentadas**. Contexto del proyecto en
 [README.md](README.md), [docs/DESARROLLO.md](docs/DESARROLLO.md) y
 [docs/HARDWARE.md](docs/HARDWARE.md). Las entradas anteriores son un registro histórico: los
 conteos y rutas de cada una son los de su fecha (p. ej. el proyecto vivía antes en
 `E:\code\multimedia`; ahora está en `E:\code\android\multimedia`).
+
+## Lote 6 (limpieza sin cambios de comportamiento) · 16/12/2026
+
+- Iconos del lanzador: de 2 × 1254 px (1,2 MB cada uno) a 2 × 512 px (200 KB). Se conserva el arte; el logo de las pantallas de rol (120 dp) sigue nítido.
+- Fuera: `navigation-compose` y `ui-tooling-preview` (sin ningún uso), `buildConfig`, 17 textos y 6 colores de `res/values` sin referencias, los dos vectores de icono no usados y `AdoroApp.instance`.
+- Documentación: recuentos de pruebas solo en la cabecera de este archivo; corregido «sin commits» en `AGENTS.md` y `docs/DESARROLLO.md`; el texto del emulador de `DESARROLLO.md` ahora enlaza a `AGENTS.md`.
+- Resultado: **93 unitarias + 56 instrumentadas en verde** (XML comprobados) en `Pixel_10_API_36` con `-gpu swiftshader_indirect`.
+- APK de entrega firmado (esquema v2 verificado con `apksigner`): 2.850.935 bytes (antes 4.239.366), SHA-256 `6D599E2375713A9B40A3B7C88B460727FB5971DD60379BCD30ECC0F12EC651FC`. Es el primer R8 sobre el código con `FileTransfer`; **no se ejecutó la autoprueba sobre este APK** (solo se compiló y firmó).
+
+## Lote 5 (auditoría, prioridad media): copia y validación del catálogo, trama de 1 MiB, rechazo de archivos y división de archivos grandes · 16/12/2026
+
+- **Copia y recuperación del catálogo**: cada guardado copia antes el archivo anterior a `catalog.backup.json`, solo si ese se leyó bien. La portada, con el catálogo ilegible, ofrece «Restaurar copia» y «Empezar de cero» (con confirmación); el archivo dañado queda en `catalog.corrupt.json`. **Error evitado en revisión**: la primera versión usaba `catalog.json.bak`, que es el nombre que `AtomicFile` reserva para su recuperación y habría sido renombrado sobre el catálogo.
+- **Importación validada** (`CatalogValidator`): máx. 5 MB, 5000 canciones, ids únicos y campos acotados; versión de formato más nueva rechazada; se acepta entero o nada. El catálogo de fábrica pasa la validación (prueba unitaria).
+- **Trama máxima 1 MiB** (`Protocol.MAX_FRAME`, antes 16 MiB), también al enviar. Sin subir `Protocol.VERSION`: el formato no cambia. **No verificado contra un presentador de la versión anterior** (nada en el repositorio lo permite); solo se envían tramas muy por debajo del tope.
+- **Rechazo por tamaño probado de extremo a extremo** (`ConnectionReadinessTest`): una oferta de 150 MB + 1 recibe `FILE_DONE(success=false)` con el motivo, sin `FILE_READY`, sin parciales y con la conexión viva; el remoto se niega a enviar un archivo (disperso) mayor que el máximo; una trama de 1 MiB + 1 corta la conexión. **El rechazo por falta de espacio solo está probado en su lógica** (`ContentLimitsTest`): no se puede simular el disco lleno.
+- **División de archivos grandes, sin cambio de comportamiento**: la transferencia de archivos sale de `ConnectionManager` (1146 → 832 líneas) a `FileTransfer` (391, interna); los diálogos salen de `ControlScreen` (852 → 550) a `ControlDialogs.kt` (333). `ConnectionManager` conserva la misma superficie pública (se movió `IncomingUi` a nivel superior). Las pruebas existentes (`ConnectionReadinessTest`, `LoopbackSelfTest`) pasan sin tocarse.
+- **Pruebas nuevas**: unitarias +10 (`CatalogValidatorTest` 8, `FramesTest` 2); instrumentadas +12 (`SongCatalogTest` 8, `ConnectionReadinessTest` 4).
+- Resultado: **93 unitarias + 56 instrumentadas en verde**, sin fallos (comprobado en los XML, no solo en «BUILD SUCCESSFUL»), en `Pixel_10_API_36` con `-gpu swiftshader_indirect`. No se generó APK de entrega.
+- **Emulador inestable, causa encontrada**: moría a mitad de Gradle (`device 'emulator-5554' not found`). Coincide con un `LiveKernelEvent 0x141` (cuelgue del driver de vídeo) y con cuelgues de `melt.exe` (Kdenlive) a la misma hora; con `hw.gpu.mode=host` el emulador usa la GPU real. Con `-gpu swiftshader_indirect` la suite completa terminó dos veces seguidas con el emulador vivo. Es una correlación, no una prueba: no se vio el registro de muerte de `qemu`. Cambiar `hw.gpu.mode` en `config.ini` **no surtió efecto**; hay que usar el flag. Sin cambios en el AVD.
+- Notas de entorno: la primera ejecución de la fase fue 0 pruebas por no haber emulador; el equipo tiene poca RAM libre (≈4,6 GB de 31,8 GB con el emulador abierto) y 3,7 GB libres en `E:`.
 
 ## Lote 4 (auditoría, prioridad alta): catálogo versionado, límites de archivo y caché PDF · 15/12/2026
 

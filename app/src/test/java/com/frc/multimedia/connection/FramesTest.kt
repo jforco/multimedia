@@ -16,6 +16,23 @@ class FramesTest {
     }
 
     @Test
+    fun `solo se aceptan longitudes entre cero y el maximo de trama`() {
+        assertTrue(Frames.isValidLength(0))
+        assertTrue(Frames.isValidLength(Protocol.CHUNK_SIZE + 1024))
+        assertTrue(Frames.isValidLength(Protocol.MAX_FRAME))
+        assertTrue(!Frames.isValidLength(Protocol.MAX_FRAME + 1))
+        assertTrue(!Frames.isValidLength(-1))
+        assertTrue(!Frames.isValidLength(Int.MAX_VALUE))
+    }
+
+    @Test
+    fun `un trozo de archivo cabe en una trama con holgura`() {
+        val data = ByteArray(Protocol.CHUNK_SIZE)
+        val encoded = Frames.encodeChunk("x".repeat(128), 0L, data, data.size)
+        assertTrue(encoded.size < Protocol.MAX_FRAME / 8)
+    }
+
+    @Test
     fun `los enteros y largos se escriben y se leen igual`() {
         val bytes = ByteArray(16)
         Frames.writeInt(bytes, 0, 123456)

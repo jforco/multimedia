@@ -3,7 +3,7 @@
 App Android (Kotlin + Compose) para proyectar canciones/archivos a un proyector con un
 teléfono (presentador) y controlarlo con otro (remoto). Paquete `com.frc.multimedia`,
 un solo módulo `:app`, `minSdk 26`, `compileSdk/targetSdk 37`, JDK 17, Kotlin 2.4.21,
-AGP 9.5.0, Compose BOM 2026.09.00. Es un repositorio git (`main`) **sin commits todavía**: no commitees ni hagas push salvo que el usuario lo pida.
+AGP 9.5.0, Compose BOM 2026.09.00. Es un repositorio git (`main`, sin remoto): no commitees ni hagas push salvo que el usuario lo pida.
 
 ## Comandos
 
@@ -13,8 +13,8 @@ Todos los comandos se ejecutan desde la raíz del proyecto (`E:\code\android\mul
 Set-Location E:\code\android\multimedia
 .\gradlew.bat :app:assembleDebug          # depuración
 .\gradlew.bat :app:assembleRelease        # entrega firmada (~4 MB, R8)
-.\gradlew.bat :app:testDebugUnitTest      # 83 unitarias
-$env:ANDROID_SERIAL="emulator-5554"; .\gradlew.bat :app:connectedDebugAndroidTest   # 44 instrumentadas
+.\gradlew.bat :app:testDebugUnitTest      # unitarias
+$env:ANDROID_SERIAL="emulator-5554"; .\gradlew.bat :app:connectedDebugAndroidTest   # instrumentadas
 ```
 
 - Un solo test: `:app:testDebugUnitTest --tests "com.frc.multimedia.connection.FramesTest"`.
@@ -30,8 +30,16 @@ $env:ANDROID_SERIAL="emulator-5554"; .\gradlew.bat :app:connectedDebugAndroidTes
 
 - Emulador: `Pixel_10_API_36` (normalmente `emulator-5554`, Android 16, 1080×2424). Es la
   referencia de pruebas. **No usar el R36A** (pantalla más pequeña; los teléfonos reales son más grandes).
-- Lanzarlo **con ventana visible** (`Start-Process … -WindowStyle Normal`); oculto, la pantalla se
-  ve negra y no sirve para revisar la UI.
+- Lanzarlo **con ventana visible** y **con render por software**:
+  `Start-Process emulator.exe -ArgumentList "-avd","Pixel_10_API_36","-port","5554","-no-snapshot-save","-gpu","swiftshader_indirect" -WindowStyle Normal`.
+  Oculto, la pantalla se ve negra y no sirve para revisar la UI.
+- **El emulador moría solo** (`device 'emulator-5554' not found` a mitad de Gradle) con la GPU
+  real (`hw.gpu.mode=host`): un reinicio del driver de vídeo (`LiveKernelEvent 0x141` en el
+  visor de eventos) mata el proceso `qemu`. Con `-gpu swiftshader_indirect` no depende del driver.
+  Editar `hw.gpu.mode` en `config.ini` **no basta** (el emulador lo ignoró): usa el flag.
+  Comprueba `dumpsys SurfaceFlinger | grep GLES` (debe decir SwiftShader).
+- Un «BUILD SUCCESSFUL» de `connectedDebugAndroidTest` no prueba nada: mira `tests=` en el XML
+  (con la firma incompatible o sin dispositivo puede ejecutar 0 pruebas).
 - Si tarda varios minutos en arrancar y System UI entra en ANR, la instantánea `default_boot` está
   corrupta: borrar `%ANDROID_AVD_HOME%\Pixel_10_API_36.avd\snapshots\default_boot`, poner
   `fastboot.forceColdBoot=yes` en `config.ini` y arrancar con `-no-snapshot-load`.

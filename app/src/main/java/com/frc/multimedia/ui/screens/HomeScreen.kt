@@ -193,7 +193,12 @@ fun HomeScreen(
                 if (tab == 0) {
                     Column(modifier = Modifier.fillMaxSize()) {
                         if (!catalogReadable) {
-                            Text("No se pudo leer el catálogo guardado.", modifier = Modifier.padding(16.dp))
+                            CatalogRecoveryBanner(
+                                vm = vm,
+                                onMessage = { message ->
+                                    snackbarScope.launch { snackbarHostState.showSnackbar(message) }
+                                }
+                            )
                         }
                         // Lo último proyectado, para volver a usarlo sin buscar.
                         if (search.isBlank() && recentIds.isNotEmpty()) {
@@ -270,6 +275,61 @@ fun HomeScreen(
                 songToDelete = null
             },
             onDismiss = { songToDelete = null }
+        )
+    }
+}
+
+/**
+ * Aviso de catálogo ilegible con las dos salidas: restaurar la copia anterior
+ * (si existe) o empezar de cero con el catálogo de fábrica. En ambos casos el
+ * archivo dañado se conserva aparte (`catalog.corrupt.json`).
+ */
+@Composable
+private fun CatalogRecoveryBanner(vm: AppViewModel, onMessage: (String) -> Unit) {
+    val scope = rememberCoroutineScope()
+    var hasBackup by remember { mutableStateOf(false) }
+    var confirmReset by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { hasBackup = vm.hasCatalogBackup() }
+
+    Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+        Text("No se pudo leer el catálogo guardado.", style = MaterialTheme.typography.titleSmall)
+        Text(
+            if (hasBackup) "Hay una copia anterior que se puede restaurar."
+            else "No hay copia anterior: solo se puede empezar de cero con las canciones de fábrica.",
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(top = 4.dp)
+        )
+        Row(modifier = Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (hasBackup) {
+                androidx.compose.material3.Button(onClick = {
+                    scope.launch {
+                        onMessage(
+                            if (vm.restoreCatalogBackup()) "Copia restaurada."
+                            else "No se pudo restaurar la copia."
+                        )
+                    }
+                }) { Text("Restaurar copia") }
+            }
+            androidx.compose.material3.OutlinedButton(onClick = { confirmReset = true }) {
+                Text("Empezar de cero")
+            }
+        }
+    }
+    if (confirmReset) {
+        ConfirmDialog(
+            title = "Empezar de cero",
+            message = "Se usará el catálogo de fábrica y se perderán tus canciones propias y ediciones " +
+                "(el archivo dañado se conserva aparte). ¿Continuar?",
+            onConfirm = {
+                confirmReset = false
+                scope.launch {
+                    onMessage(
+                        if (vm.resetCatalogToFactory()) "Catálogo de fábrica restaurado."
+                        else "No se pudo reiniciar el catálogo."
+                    )
+                }
+            },
+            onDismiss = { confirmReset = false }
         )
     }
 }
