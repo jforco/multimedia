@@ -16,3 +16,6 @@ local.properties
 .kotlin/
 /_snapshots/
 .claude/settings.local.json
+
+# Capturas y videos de pruebas manuales (no versionar)
+/design/test_*
