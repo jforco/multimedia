@@ -52,6 +52,10 @@ class PresentationUiTest {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             automation.grantRuntimePermission(app.packageName, Manifest.permission.BLUETOOTH_CONNECT)
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // Sin esto, el diálogo de notificaciones del presentador tapa la interfaz.
+            automation.grantRuntimePermission(app.packageName, Manifest.permission.POST_NOTIFICATIONS)
+        }
         runBlocking { container.settingsRepository.setOnboarded(true) }
     }
 

@@ -1,10 +1,15 @@
 package com.frc.multimedia
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.DisposableEffect
@@ -13,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -34,6 +40,11 @@ import com.frc.multimedia.ui.screens.RoleScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+
+    private companion object {
+        const val PREFS = "adoro_ui"
+        const val KEY_NOTIFICATIONS_ASKED = "notifications_asked"
+    }
 
     private lateinit var projectionManager: ProjectionManager
     private lateinit var container: AppContainer
@@ -94,10 +105,21 @@ class MainActivity : ComponentActivity() {
                 val bluetooth = rememberBluetoothAccess()
                 val bluetoothOn by rememberBluetoothOn()
                 var permissionRequested by remember { mutableStateOf(false) }
+                // Notificación del servicio del presentador (Android 13+): se pide una
+                // sola vez; si se rechaza, el servicio funciona igual sin mostrarla.
+                val notificationLauncher = rememberLauncherForActivityResult(
+                    ActivityResultContracts.RequestPermission()
+                ) { PresenterService.restart(this@MainActivity) }
                 LaunchedEffect(settings.role, simulated, bluetooth.granted, bluetoothOn) {
                     if (settings.role == Role.PRESENTER && !simulated) {
                         if (bluetooth.granted) {
                             container.connectionManager.setPresenterMode(true)
+                            // Mantiene vivo el proceso mientras espera al remoto o proyecta.
+                            PresenterService.start(this@MainActivity)
+                            if (shouldAskNotifications()) {
+                                markNotificationsAsked()
+                                notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            }
                         } else if (!permissionRequested) {
                             permissionRequested = true
                             bluetooth.onRequest()
@@ -106,10 +128,14 @@ class MainActivity : ComponentActivity() {
                         // Al dejar de ser presentador se cierra el servidor
                         // RFCOMM (antes lo hacía la navegación al salir).
                         container.connectionManager.setPresenterMode(false)
+                        PresenterService.stop(this@MainActivity)
                     }
                 }
                 DisposableEffect(Unit) {
-                    onDispose { container.connectionManager.stop() }
+                    onDispose {
+                        container.connectionManager.stop()
+                        PresenterService.stop(this@MainActivity)
+                    }
                 }
 
                 when {
@@ -121,6 +147,16 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    private fun shouldAskNotifications(): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED &&
+            !getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(KEY_NOTIFICATIONS_ASKED, false)
+
+    private fun markNotificationsAsked() {
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean(KEY_NOTIFICATIONS_ASKED, true).apply()
     }
 
     override fun onDestroy() {
