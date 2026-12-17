@@ -15,6 +15,9 @@ interface Link {
     val output: OutputStream
     val peerName: String?
 
+    /** Dirección Bluetooth del otro teléfono (nula en el bucle local). */
+    val peerAddress: String? get() = null
+
     fun close()
 }
 
@@ -23,6 +26,8 @@ class BluetoothLink(private val socket: BluetoothSocket) : Link {
     override val output: OutputStream get() = socket.outputStream
     override val peerName: String?
         get() = try { socket.remoteDevice?.name } catch (_: SecurityException) { null }
+    override val peerAddress: String?
+        get() = try { socket.remoteDevice?.address } catch (_: SecurityException) { null }
     override fun close() {
         runCatching { socket.close() }
     }

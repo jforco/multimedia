@@ -170,6 +170,24 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             }
 
             if (settings.role == Role.PRESENTER) {
+                val trusted by vm.trustedRemote.collectAsStateWithLifecycle()
+                SettingSection(
+                    "Remoto vinculado",
+                    "El primer teléfono que se conecta queda vinculado y solo ese puede controlar este presentador."
+                ) {
+                    Text(
+                        trusted?.let { "Vinculado a «${it.name}»" } ?: "Todavía no hay remoto vinculado",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    if (trusted != null) {
+                        OutlinedButton(
+                            onClick = { vm.forgetTrustedRemote() },
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                        ) {
+                            Text("Olvidar remoto")
+                        }
+                    }
+                }
                 SettingSection("Proyector") {
                 Card(
                     colors = CardDefaults.cardColors(

@@ -32,10 +32,12 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -61,7 +63,8 @@ class ConnectionManager(
     private val projectionState: ProjectionState,
     private val songRepository: SongRepository,
     private val contentRepository: ContentRepository,
-    private val thumbnailStore: ThumbnailStore
+    private val thumbnailStore: ThumbnailStore,
+    val trustedRemote: TrustedRemoteStore = TrustedRemoteStore(context)
 ) {
     private val json = AdoroJson.wire
     private val adapter: BluetoothAdapter? = BluetoothAdapter.getDefaultAdapter()
@@ -98,7 +101,7 @@ class ConnectionManager(
         }
     }
 
-    val _state = MutableStateFlow(ConnectionState.DISCONNECTED)
+    private val _state = MutableStateFlow(ConnectionState.DISCONNECTED)
     val state: StateFlow<ConnectionState> = _state.asStateFlow()
 
     /** Hay un control remoto conectado (o simulación). */
@@ -120,6 +123,11 @@ class ConnectionManager(
     /** Avisos de fallo (transferencias, errores) para mostrar en la interfaz. */
     val transferError: SharedFlow<String> get() = fileTransfer.transferError
 
+    /** Avisos de seguridad para el presentador (un remoto no vinculado intentó conectar). */
+    private val _connectionNotice = MutableSharedFlow<String>(extraBufferCapacity = 2)
+    val connectionNotice: SharedFlow<String> = _connectionNotice.asSharedFlow()
+    @Volatile private var lastRejectedAt = 0L
+
     /** Texto del reintento de conexión (control remoto). */
     private val _reconnectMessage = MutableStateFlow<String?>(null)
     val reconnectMessage: StateFlow<String?> = _reconnectMessage.asStateFlow()
@@ -130,6 +138,7 @@ class ConnectionManager(
 
     @Volatile
     private var reconnectJob: Job? = null
+    @Volatile
     private var connectJob: Job? = null
     private val connectLock = Any()
     private var pendingSocket: BluetoothSocket? = null
@@ -144,10 +153,12 @@ class ConnectionManager(
 
     internal var handshakeTimeoutMillis = 8_000L
 
+    @Volatile
     private var reconnectAttempt = 0
 
     @Volatile
     private var serverSocket: BluetoothServerSocket? = null
+    @Volatile
     private var serverJob: Job? = null
 
     @Volatile
@@ -167,9 +178,16 @@ class ConnectionManager(
         selectFile = { fileId -> sendCommand(Command.SelectFile(fileId)) }
     )
 
+    @Volatile
     private var readerJob: Job? = null
+
+    @Volatile
     private var handshakeJob: Job? = null
+
+    @Volatile
     private var keepAliveJob: Job? = null
+
+    @Volatile
     private var stateObserverJob: Job? = null
 
     // ------------------------------------------------------------------
@@ -372,6 +390,7 @@ class ConnectionManager(
                         break
                     } catch (e: Exception) {
                         if (e is CancellationException) throw e
+                        Log.w("AdoroConnection", "Intento de reconexión $reconnectAttempt fallido: ${e.javaClass.simpleName}: ${e.message}")
                     }
                 }
                 if (link == null && isActive) {
@@ -685,11 +704,34 @@ class ConnectionManager(
         }
     }
 
+    /** Corta a un remoto que no es el vinculado y avisa (como mucho una vez por minuto). */
+    private fun rejectRemote(current: Link) {
+        val name = current.peerName ?: "un teléfono"
+        val now = System.currentTimeMillis()
+        if (now - lastRejectedAt > 60_000) {
+            lastRejectedAt = now
+            _connectionNotice.tryEmit(
+                "Se rechazó la conexión de «$name»: este presentador solo acepta a su remoto vinculado. " +
+                    "Para cambiarlo, ve a Ajustes → Olvidar remoto."
+            )
+        }
+        disconnectInternal(manual = true, expectedLink = current)
+    }
+
     private fun handleMessage(current: Link, type: Int, payload: ByteArray) {
         if (link !== current) return
         if (type == Protocol.TYPE_HELLO && _isPresenter.value) {
             val hello = runCatching { json.decodeFromString<HelloMessage>(payload.decodeToString()) }.getOrNull()
             if (hello?.appVersion == Protocol.VERSION) {
+                val address = current.peerAddress
+                when (decideRemote(trustedRemote.remote.value?.address, address)) {
+                    RemoteDecision.REJECT -> {
+                        rejectRemote(current)
+                        return
+                    }
+                    RemoteDecision.TRUST_NEW -> trustedRemote.trust(address!!, current.peerName)
+                    RemoteDecision.ACCEPT -> Unit
+                }
                 synchronized(linkLock) { markConnected(current) }
                 scope.launch { sendCurrentState(current) }
             }

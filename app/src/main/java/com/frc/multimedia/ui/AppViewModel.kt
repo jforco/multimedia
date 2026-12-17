@@ -7,6 +7,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.frc.multimedia.AdoroApp
 import com.frc.multimedia.connection.LoopbackSelfTest
+import com.frc.multimedia.connection.TrustedRemote
 import com.frc.multimedia.content.song.Slides
 import com.frc.multimedia.core.model.AppSettings
 import com.frc.multimedia.core.model.Command
@@ -89,6 +90,14 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Avisos de fallo (transferencias, errores) para mostrar en la interfaz. */
     val transferError: SharedFlow<String> = connectionManager.transferError
+
+    /** Avisos para el presentador cuando rechaza a un remoto no vinculado. */
+    val connectionNotice: SharedFlow<String> = connectionManager.connectionNotice
+
+    /** Remoto vinculado a este presentador (nulo hasta que conecte el primero). */
+    val trustedRemote: StateFlow<TrustedRemote?> = connectionManager.trustedRemote.remote
+
+    fun forgetTrustedRemote() = connectionManager.trustedRemote.forget()
 
     /** Últimos contenidos proyectados (ids de canciones y de archivos). */
     val recentIds = settingsRepository.recentIds

@@ -101,6 +101,9 @@ fun HomeScreen(
     val libraryReadable by vm.libraryReadable.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val snackbarScope = rememberCoroutineScope()
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        vm.connectionNotice.collect { snackbarHostState.showSnackbar(it) }
+    }
 
     // Permiso de Bluetooth: si se deniega, la portada explica qué falta y
     // ofrece salir a los ajustes de la aplicación para concederlo.
