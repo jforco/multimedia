@@ -15,15 +15,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
+import com.frc.multimedia.ui.components.LocalImage
 import java.io.File
 
 @Composable
 internal fun ImageSlide(file: File, name: String) {
     var failed by remember(file) { mutableStateOf(false) }
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        AsyncImage(
-            model = file,
+        LocalImage(
+            file = file,
             contentDescription = name,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Fit,

@@ -5,12 +5,10 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.util.Log
-import androidx.core.graphics.drawable.toBitmap
-import coil.imageLoader
-import coil.request.ImageRequest
 import com.frc.multimedia.content.pdf.PdfPageCache
 import com.frc.multimedia.core.model.ContentType
 import com.frc.multimedia.core.model.ImportedFile
+import com.frc.multimedia.util.LocalImages
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -75,7 +73,7 @@ class ThumbnailStore(private val context: Context) {
             return try {
                 when (file.contentType) {
                     ContentType.PDF -> pdfThumbnail(file.path, index)
-                    ContentType.IMAGE -> imageThumbnail(context, file.path)
+                    ContentType.IMAGE -> imageThumbnail(file.path)
                     else -> null
                 }
             } catch (e: Exception) {
@@ -89,17 +87,8 @@ class ThumbnailStore(private val context: Context) {
             return compress(page)
         }
 
-        private suspend fun imageThumbnail(context: Context, path: String): ByteArray? {
-            val request = ImageRequest.Builder(context)
-                .data(File(path))
-                .size(MAX_WIDTH)
-                .allowHardware(false)
-                .build()
-            val result = context.imageLoader.execute(request)
-            val drawable = result.drawable ?: return null
-            val bitmap = drawable.toBitmap()
-            return compress(bitmap)
-        }
+        private fun imageThumbnail(path: String): ByteArray? =
+            LocalImages.load(File(path), MAX_WIDTH)?.let { compress(it) }
 
         private fun compress(bitmap: Bitmap): ByteArray {
             val width = bitmap.width.coerceAtLeast(1)

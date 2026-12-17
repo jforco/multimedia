@@ -23,7 +23,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
 import com.frc.multimedia.core.model.ContentType
 import com.frc.multimedia.core.model.ImportedFile
 import com.frc.multimedia.data.thumbnail.ThumbnailStore
@@ -70,11 +69,12 @@ fun FileThumbnail(
         contentAlignment = Alignment.Center
     ) {
         if (model != null) {
-            AsyncImage(
-                model = model,
+            LocalImage(
+                file = model,
                 contentDescription = null,
                 modifier = Modifier.size(size),
-                contentScale = ContentScale.Crop
+                contentScale = ContentScale.Crop,
+                maxSide = LIST_THUMBNAIL_MAX_SIDE
             )
         } else {
             Icon(

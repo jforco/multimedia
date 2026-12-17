@@ -18,7 +18,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import com.frc.multimedia.core.model.Backgrounds
 import com.frc.multimedia.core.model.IdleMode
 import java.io.File
@@ -50,8 +49,8 @@ fun IdleScreen(
             val subSize = (maxWidth.value * 0.035f).coerceIn(12f, 40f).sp
             val file = remember(logoPath) { logoPath?.let { File(it) } }
             if (file != null && file.exists()) {
-                AsyncImage(
-                    model = file,
+                LocalImage(
+                    file = file,
                     contentDescription = "Logo de la iglesia",
                     modifier = Modifier
                         .fillMaxSize()

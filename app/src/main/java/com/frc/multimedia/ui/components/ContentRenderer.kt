@@ -14,7 +14,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
 import com.frc.multimedia.content.image.ImageSlide
 import com.frc.multimedia.content.pdf.PdfPageView
 import com.frc.multimedia.content.pptx.PptxSlideView
@@ -113,11 +112,12 @@ private fun DeckContent(
             // Remoto: miniatura del presentador. Presentador con remoto: la
             // captura de la ventana. Si aún no hay imagen, marcador.
             if (thumbnail != null) {
-                AsyncImage(
-                    model = thumbnail,
+                LocalImage(
+                    file = thumbnail,
                     contentDescription = file.name,
                     modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Fit
+                    contentScale = ContentScale.Fit,
+                    maxSide = THUMBNAIL_MAX_SIDE
                 )
             } else {
                 RemotePlaceholder(file.name, "Diapositiva ${index + 1} de ${file.slideCount}")
