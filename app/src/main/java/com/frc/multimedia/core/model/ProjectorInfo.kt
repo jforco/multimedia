@@ -24,7 +24,7 @@ data class ProjectorInfo(
             kotlin.math.abs(aspectRatio - 4f / 3f) < 0.06f -> "4:3"
             kotlin.math.abs(aspectRatio - 16f / 9f) < 0.06f -> "16:9"
             kotlin.math.abs(aspectRatio - 16f / 10f) < 0.06f -> "16:10"
-            else -> String.format("%.2f:1", aspectRatio)
+            else -> String.format(com.frc.multimedia.util.UiLocale, "%.2f:1", aspectRatio)
         }
 
     val resolutionLabel: String

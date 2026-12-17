@@ -208,7 +208,7 @@ class LoopbackSelfTest(
         steps += Step(
             "Transferencia de archivo",
             ok,
-            if (ok) "Se transfirieron $sizeKb KB en ${"%.1f".format(seconds)} s"
+            if (ok) "Se transfirieron $sizeKb KB en ${"%.1f".format(com.frc.multimedia.util.UiLocale, seconds)} s"
             else "No se completó la transferencia"
         )
         steps += Step(

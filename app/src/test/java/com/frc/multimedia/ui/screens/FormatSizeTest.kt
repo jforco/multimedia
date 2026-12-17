@@ -18,6 +18,6 @@ class FormatSizeTest {
 
     @Test
     fun `los megabytes se muestran con un decimal`() {
-        assertEquals("1.5 MB", formatSize(1_572_864))
+        assertEquals("1,5 MB", formatSize(1_572_864))
     }
 }
