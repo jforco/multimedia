@@ -19,12 +19,15 @@ Set-Location E:\code\android\multimedia
 
 # Entrega firmada (R8, keystore/adoro-release.jks)
 .\gradlew.bat :app:assembleRelease
-# → app/build/outputs/apk/release/app-release.apk (~4 MB)
+# → app/build/outputs/apk/release/app-release.apk (~2,6 MB)
 
-# Unitarias (71)
+# Lint: sin errores antes de dar una tanda por buena
+.\gradlew.bat :app:lintDebug
+
+# Unitarias
 .\gradlew.bat :app:testDebugUnitTest
 
-# Instrumentadas (43) en el emulador
+# Instrumentadas en el emulador
 $env:ANDROID_SERIAL="emulator-5554"; .\gradlew.bat :app:connectedDebugAndroidTest
 ```
 

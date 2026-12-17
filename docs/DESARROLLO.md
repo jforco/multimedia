@@ -36,7 +36,7 @@ Desde la raíz del proyecto:
 
 ```powershell
 .\gradlew.bat :app:assembleDebug      # depuración
-.\gradlew.bat :app:assembleRelease    # entrega: R8 + recursos reducidos (~4 MB)
+.\gradlew.bat :app:assembleRelease    # entrega: R8 + recursos reducidos (~2,6 MB)
 ```
 
 APK de entrega: `app/build/outputs/apk/release/app-release.apk`.
@@ -48,13 +48,16 @@ versionado (`.gitignore`) ni debe copiarse a documentos o capturas. **Guárdalos
 seguro fuera del proyecto**: sin el almacén no se pueden publicar actualizaciones de la app
 instalada. Sin ellos el APK de entrega sale **sin firmar**.
 
-Las reglas de R8 están en `app/proguard-rules.pro`; conservan los modelos serializables
-(`core.model`, `connection`). Si añades una clase `@Serializable` fuera de esos paquetes,
-comprueba el APK de entrega.
+Las reglas de R8 están en `app/proguard-rules.pro` y son mínimas: solo el puente JavaScript del
+visor PPTX. Las de kotlinx.serialization vienen con la librería, y los modelos se ofuscan.
+Tras tocar dependencias, reglas o serializadores, instala el APK de entrega y lanza
+Ajustes → Diagnóstico → **Probar conexión local** (11 pasos), además de proyectar un PPTX, un PDF
+y una imagen: la suite instrumentada solo ejecuta la compilación de depuración.
 
 ## Pruebas
 
 ```powershell
+.\gradlew.bat :app:lintDebug                                           # lint (sin errores)
 .\gradlew.bat :app:testDebugUnitTest                                    # unitarias (JVM)
 $env:ANDROID_SERIAL="emulator-5554"
 .\gradlew.bat :app:connectedDebugAndroidTest                            # instrumentadas
@@ -83,7 +86,7 @@ $env:ANDROID_SERIAL="emulator-5554"
 | `data/catalog/DefaultCatalogTest` | El JSON de fábrica es válido (160 canciones) |
 | `data/projection/ProjectionStateTest` | Estado de proyección |
 | `ui/*Test`, `util/HashingTest` | Texto de estado, máquina PPTX, formato, hash |
-| `androidTest/connection/*` | Bucle local de 12 pasos y disponibilidad de Bluetooth |
+| `androidTest/connection/*` | Bucle local de 11 pasos y disponibilidad de Bluetooth |
 | `androidTest/data/*` | Catálogo y repositorio de contenido en el dispositivo |
 | `androidTest/ui/*` | Interfaz Compose y flujos con la ventana del proyector |
 

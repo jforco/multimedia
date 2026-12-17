@@ -19,7 +19,7 @@ con fecha y título en español:
 
 - Tablas con columnas «Comprobación | Resultado» o «# | Mejora | Cómo se ha comprobado».
 - Incluir siempre: build de depuración y de entrega, **unitarias + instrumentadas** con
-  sus conteos, y el protocolo de bucle local (12 pasos).
+  sus conteos, y el protocolo de bucle local (11 pasos).
 - Lo que **falta por hardware real** va en la sección «5. Pendiente».
 - Capturas y logs en `C:\Users\Jona\AppData\Local\Temp\opencode\`; los informes XML en
   `app/build/test-results/` y `app/build/outputs/androidTest-results/`.

@@ -46,6 +46,19 @@ Sin Hilt, sin Room: las dependencias se crean a mano y la persistencia es DataSt
 `setPresenterMode`, `ProjectionManager`), no la navegación: así no depende de qué pantalla
 esté visible. Al dejar de ser presentador se cierra el servidor RFCOMM.
 
+`PresenterService` es un servicio en primer plano (tipo `connectedDevice`, notificación «Adoro está
+listo para proyectar») que `MainActivity` arranca con el modo presentador y para al dejarlo. No
+tiene lógica: solo da prioridad al proceso para que Android no lo mate en segundo plano. Si el
+sistema lo rechaza (arranque desde el fondo, permiso de Bluetooth sin conceder), la app sigue
+funcionando sin él. `MainActivity` pide `POST_NOTIFICATIONS` una sola vez por instalación (Android 13+,
+marca `notifications_asked` en `SharedPreferences`); al responder, `PresenterService.restart` vuelve a
+publicar la notificación. Si se niega, el servicio protege el proceso igualmente, sin avisos visibles.
+
+`ConnectionManager` solo acepta al remoto vinculado: `TrustedRemoteStore` guarda la dirección
+Bluetooth del primero que saluda y `decideRemote` (función pura, con prueba unitaria) decide
+`ACCEPT`, `TRUST_NEW` o `REJECT`. Un rechazo emite un aviso por `connectionNotice` (snackbar de la
+portada). `Link.peerAddress` es nulo en el enlace TCP de la autoprueba, que por eso nunca se rechaza.
+
 ## Estado y comandos
 
 - **`ProjectionState`** (`data/projection`) es el único estado de proyección: contenido,
@@ -84,7 +97,7 @@ esté visible. Al dejar de ser presentador se cierra el servidor RFCOMM.
 | Canción | `SongProjection`: siempre **4:3 con letterbox**; fondo degradado (`Backgrounds`), tamaño de letra según `TextSize` (1,0 / 1,15 / 1,3) |
 | PDF | `content/pdf` (`PdfPageView`, caché `PdfPageCache`: 64 MB, lado largo 1920 px, precarga de la página anterior y siguiente), ancho completo |
 | PPTX | `content/pptx/PptxSlideView`: `WebView` con el renderizador JavaScript de `assets/pptx`, servido por `WebViewAssetLoader` |
-| Imagen | `content/image/ImageSlide` (Coil), ancho completo |
+| Imagen | `content/image/ImageSlide` con `ui/components/LocalImage` (`util/LocalImages`: archivos locales reducidos a 2048 px, orientación EXIF, caché en memoria; sin Coil ni pila HTTP), ancho completo |
 | Reposo | `IdleScreen` |
 
 - **Sin red**: el `WebView` solo carga desde los assets; cualquier otra petición recibe
@@ -151,6 +164,8 @@ Resumen; el detalle está en [PROTOCOLO.md](PROTOCOLO.md).
 |---|---|
 | `BLUETOOTH_CONNECT`, `BLUETOOTH_SCAN` (`neverForLocation`) | Android 12+: conectar y buscar dispositivos |
 | `BLUETOOTH`, `BLUETOOTH_ADMIN`, `ACCESS_FINE_LOCATION` (hasta API 30) | Bluetooth en Android 8–11 |
+| `POST_NOTIFICATIONS` | Android 13+: mostrar la notificación del servicio del presentador (opcional, se pide una vez) |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_CONNECTED_DEVICE` | `PresenterService`: mantiene vivo el proceso del presentador en segundo plano (con una notificación) |
 | `INTERNET` | Solo el socket localhost de `LoopbackSelfTest` |
 
 ## Catálogo de canciones

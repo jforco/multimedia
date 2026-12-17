@@ -12,7 +12,8 @@ Todos los comandos se ejecutan desde la raíz del proyecto (`E:\code\android\mul
 ```powershell
 Set-Location E:\code\android\multimedia
 .\gradlew.bat :app:assembleDebug          # depuración
-.\gradlew.bat :app:assembleRelease        # entrega firmada (~4 MB, R8)
+.\gradlew.bat :app:assembleRelease        # entrega firmada (~2,6 MB, R8)
+.\gradlew.bat :app:lintDebug              # lint: debe terminar sin errores (los avisos son tolerables)
 .\gradlew.bat :app:testDebugUnitTest      # unitarias
 $env:ANDROID_SERIAL="emulator-5554"; .\gradlew.bat :app:connectedDebugAndroidTest   # instrumentadas
 ```
@@ -80,7 +81,7 @@ $env:ANDROID_SERIAL="emulator-5554"; .\gradlew.bat :app:connectedDebugAndroidTes
 
 - **Sin Hilt/Room**: DI manual en `AdoroApp`/`AppContainer`; persistencia con DataStore
   (ajustes) y JSON (`SongCatalog`, `ContentRepository`) + `kotlinx.serialization`.
-- Paquetes: `connection` (RFCOMM + `Link`/`BluetoothLink` + `LoopbackSelfTest` de 12
+- Paquetes: `connection` (RFCOMM + `Link`/`BluetoothLink` + `LoopbackSelfTest` de 11
   pasos, que lleva su propio `TcpLink` privado), `core/model`, `content/{pdf,pptx,song,image}`, `data/{projection,catalog,settings,
   thumbnail,content}`, `projection` (`Presentation`/`ProjectionManager`, modos de reposo
   `LOGO/BLACK/OFF`), `ui/{screens,components}`, `util`.
@@ -111,7 +112,7 @@ $env:ANDROID_SERIAL="emulator-5554"; .\gradlew.bat :app:connectedDebugAndroidTes
 - `PRUEBAS.md`: registro de tandas (arriba la más reciente) y §5 con lo pendiente de hardware real.
 - `.opencode/skills/*` (build, UI test, hardware, catálogo, proyección, conexión, pruebas) y
   `.opencode/agents/*` (revisor y QA).
-- `design/tools/` con los scripts de conversión y `design/*.png` con capturas de referencia.
+- `design/tools/` con los scripts de conversión y `design/logo.png` y `design/samples/`. Las capturas y vídeos de pruebas manuales (`design/test_*`) no se versionan (están en `.gitignore`).
 - `_snapshots/`: copias zip de seguridad (no es un repo git); no las edites.
 
 ## Mantener la documentación

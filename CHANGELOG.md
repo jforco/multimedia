@@ -18,17 +18,30 @@ cambio visible.
 
 ### Cambiado
 
+- **Remoto vinculado**: el primer teléfono que se conecta queda vinculado al presentador y los
+  demás se rechazan (con aviso en la portada). Ajustes → **Olvidar remoto** lo desvincula. Si
+  usas dos remotos con el mismo presentador, pulsa **Olvidar remoto** al cambiar de uno a otro.
+- Los decimales de la interfaz (tamaños, relación de aspecto, autoprueba) llevan siempre coma,
+  con cualquier idioma del teléfono.
+- El presentador usa un servicio en primer plano («Adoro está listo para proyectar») para que
+  Android no mate la app en segundo plano. En Android 13+ la app pide una vez el permiso de
+  notificaciones para mostrarla; si se niega, el servicio funciona igual.
 - Tamaño máximo de trama del protocolo: 1 MiB (antes 16 MiB).
 - Código interno: la transferencia de archivos pasa a `FileTransfer` y los diálogos de control
   a `ControlDialogs.kt`, sin cambios visibles.
 
 ### Pruebas
 
-- 93 unitarias + 56 instrumentadas en verde.
+- 97 unitarias + 66 instrumentadas en verde.
 
 ### Limpieza
 
-- APK de entrega de 4,2 MB a 2,8 MB: iconos del lanzador a 512 px, y fuera dependencias
+- Quitadas del repositorio las 45 capturas y el vídeo `design/test_*` (6,6 → 1,5 MB); siguen en
+  el historial de git y la carpeta queda ignorada.
+- Fuera Coil (arrastraba OkHttp): las imágenes locales las carga `LocalImages`. Reglas de R8
+  mínimas. APK de entrega de 2,85 a 2,63 MB. La autoprueba tiene 11 pasos (la guía decía 12).
+
+- APK de entrega de 4,2 MB a 2,6 MB: iconos del lanzador a 512 px, y fuera dependencias
   y recursos sin uso (`navigation-compose`, `ui-tooling-preview`, textos y colores sueltos).
 
 ## Sin publicar (15/12/2026)

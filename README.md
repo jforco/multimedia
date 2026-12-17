@@ -66,7 +66,7 @@ Guía completa para quien lo maneja en el culto: [docs/GUIA-USO.md](docs/GUIA-US
 ## Pila técnica
 
 Kotlin 2.4 · Jetpack Compose (Material 3) · AGP 9.5 · JDK 17 · `minSdk 26` /
-`compileSdk 37` · DataStore · kotlinx.serialization · Coil · WebView local para PPTX.
+`compileSdk 37` · DataStore · kotlinx.serialization · WebView local para PPTX.
 Paquete `com.frc.multimedia`, un solo módulo `:app`, sin Hilt ni Room.
 
 ## Licencias de terceros

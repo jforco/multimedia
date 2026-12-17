@@ -1,11 +1,45 @@
 # Adoro — estado de pruebas
 
 Registro vivo de verificaciones (las tandas nuevas van **arriba**; ver skill `adoro-pruebas-md`).
-Totales actuales: **93 unitarias + 56 instrumentadas**. Contexto del proyecto en
+Totales actuales: **97 unitarias + 66 instrumentadas**. Contexto del proyecto en
 [README.md](README.md), [docs/DESARROLLO.md](docs/DESARROLLO.md) y
 [docs/HARDWARE.md](docs/HARDWARE.md). Las entradas anteriores son un registro histórico: los
 conteos y rutas de cada una son los de su fecha (p. ej. el proyecto vivía antes en
 `E:\code\multimedia`; ahora está en `E:\code\android\multimedia`).
+
+## Lote 9 (remoto vinculado, locale fijo, ruta de Android 8, limpieza) · 17/12/2026
+
+- **Remoto vinculado** (`TrustedRemoteStore`, `decideRemote`): el primer remoto queda vinculado y el presentador rechaza a otros, con aviso en la portada y «Olvidar remoto» en Ajustes. Probada solo la función de decisión (4 pruebas unitarias nuevas, `TrustedRemoteTest`). **Sin verificar con dos teléfonos Bluetooth reales** (en el emulador la dirección es nula y no se rechaza nada).
+- **Locale**: `UiLocale` (español) en `formatSize`, `ProjectorInfo.aspectLabel` y la autoprueba; `FormatSizeTest` espera «1,5 MB». Desaparece el aviso `DefaultLocale`.
+- **Android 8**: no hay imagen de emulador de teléfono con API 26-27 y la de TV API 27 no arranca (faltan GB en `E:`). `LocalImagesTest` ahora es parametrizada y corre cada caso con `ImageDecoder` y con la ruta de `BitmapFactory` + `ExifInterface` (`LocalImages.forceLegacyDecoder`): 10/10 en el Pixel API 36. Prueba la lógica, **no** el comportamiento de un Android 8 real.
+- **Repo**: 45 archivos `design/test_*` (capturas y un mp4) fuera de git y en `.gitignore` (6,6 → 1,5 MB).
+- Resultado: **97 unitarias + 66 instrumentadas en verde** (XML comprobados: 14+14+12+10+9+6+1). Lint: 0 errores, 32 avisos.
+- APK de entrega firmado: 2.628.245 bytes, SHA-256 `5CDB44A8EDF0A2FF5EA93C9CED66BCB489F024CD44A18E98BE94B5322E57BF5D`. No se ha instalado ni probado a mano esta versión.
+
+## Lote 8 (lint limpio, servicio en primer plano, endurecimiento de la conexión) · 16/12/2026
+
+- **Lint**: `:app:lintDebug` fallaba con 9 errores `NewApi` en `LocalImages.decodeWithDecoder` (estaba protegido en ejecución, pero sin `@RequiresApi(P)`). Corregido: ahora **0 errores, 30 avisos** (dependencias con versión nueva, recursos del icono, KTX…). `lintDebug` entra en los comandos de `AGENTS.md`, `docs/DESARROLLO.md` y la skill `adoro-build`.
+- **`PresenterService`** (servicio en primer plano, tipo `connectedDevice`) que `MainActivity` arranca con el modo presentador. Verificado en el emulador con el APK de entrega: `dumpsys activity services` → `isForeground=true types=0x10`; con la app en segundo plano el proceso queda como `fg +50 FGS` (prioridad de primer plano). Se vio la notificación «Adoro está listo para proyectar» con su icono de proyector.
+- **`ConnectionManager`**: `_state` pasa a privado, los `Job` y `reconnectAttempt` son `@Volatile`, y los intentos de reconexión fallidos se registran en el log (antes se tragaban).
+- Resultado: **93 unitarias + 61 instrumentadas en verde** (XML comprobados). Al declarar el permiso, el diálogo de notificaciones tapaba la interfaz en `PresentationUiTest` (falló 1 prueba): ahora la prueba concede `POST_NOTIFICATIONS` en `prepare()`. Sin pruebas nuevas.
+- APK de entrega firmado (v2 verificado): 2.628.245 bytes, SHA-256 `DDF62518D3E9CF06F5705DDB5911A0EF745DA855C93679D36CD441291418C9D7`.
+- **Permiso de notificaciones** (Android 13+): el manifiesto declara `POST_NOTIFICATIONS` y `MainActivity` lo pide una sola vez al activar el presentador. Probado con el APK de entrega en una instalación limpia: aparece el diálogo del sistema; al aceptar, el permiso queda concedido y la notificación se publica (`NotificationRecord` del paquete, id 1). **No probado**: el caso «No permitir» (por lectura: no se vuelve a pedir y el servicio sigue) ni que no se repita la petición al relanzar.
+- **No verificado**: que el proceso sobreviva de verdad a la presión de memoria o a una llamada en un teléfono real; que `PresenterService.stop` al cambiar de rol deje de mostrar la notificación (solo comprobado por lectura del código); Bluetooth real.
+
+## Lote 7 (APK de entrega verificado, Coil fuera, ProGuard mínimo) · 16/12/2026
+
+- **APK de entrega probado en `Pixel_10_API_36`** (instalado con `adb install`, `compile -m speed`), antes y después de los cambios:
+  - Autoprueba de «Ajustes → Diagnóstico → Probar conexión local»: **11/11 pasos en verde** en ambos APK (la documentación decía 12; el código solo tiene 11 y se corrigió).
+  - Importar PPTX (3 diapositivas), PDF (3 páginas) e imagen desde el selector del sistema; las miniaturas de la lista aparecen.
+  - Proyectar PPTX (WebView, `onLoaded slides=3`), PDF e imagen en una pantalla virtual 1920×1080 (`overlay_display_devices`): se ven en el proyector simulado y en la vista previa.
+  - «Simular control remoto» con una imagen proyectada, sobre el APK de entrega final: la vista del remoto (rama `RemotePreview` de `ContentRenderer`, que usa `LocalImage`) muestra la imagen.
+  - Sin `FATAL EXCEPTION` en logcat. Es la primera vez que R8 procesa `FileTransfer`.
+- **Coil fuera** (traía OkHttp, una pila de red, en una app «sin red»): lo sustituyen `util/LocalImages` (decodifica archivos locales reducidos, con EXIF y caché) y `ui/components/LocalImage`. `okhttp3` ya no aparece en el APK ni en el mapa de R8.
+- **ProGuard mínimo**: se quitaron las reglas de kotlinx.serialization (las trae la librería) y los `-keep` de `core.model.**` y `connection.**`; queda solo el puente JavaScript del PPTX. Los modelos se ofuscan y el JSON y el protocolo siguen funcionando (autoprueba 11/11 y DataStore con los datos de antes).
+- Pruebas nuevas: `LocalImagesTest` (5 instrumentadas: reducción, sin ampliar, orientación EXIF, archivo inválido, caché).
+- Resultado: **93 unitarias + 61 instrumentadas en verde** (XML comprobados).
+- APK de entrega firmado (v2 verificado): 2.627.393 bytes (antes 2.850.935; 4.239.366 al empezar la limpieza), SHA-256 `0CBA1E127CDF759A5CCC450388E387C8A1B1A21971A77F9C0BA4E02BFDAA0F8B`; `classes.dex` de 3,12 a 2,74 MB.
+- **No verificado**: la imagen de logo del reposo elegida por el usuario (mismo `LocalImage`, pero no se eligió una en el APK de entrega), imágenes de cámara con orientación EXIF en el dispositivo real (solo en la prueba instrumentada) y Android 8 (API 26–27): el camino `BitmapFactory` de `LocalImages` no se ejecutó, porque el emulador es API 36 y desde Android 9 se usa `ImageDecoder`.
 
 ## Lote 6 (limpieza sin cambios de comportamiento) · 16/12/2026
 

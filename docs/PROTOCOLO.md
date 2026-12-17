@@ -59,8 +59,9 @@ Un mensaje en sentido contrario al de la tabla se ignora. Hasta que la conexión
 
 1. El remoto abre el socket y envía **`HELLO`** (`appVersion = Protocol.VERSION`, hoy `1`, y
    el modelo del teléfono).
-2. El presentador comprueba `appVersion`; si coincide, marca la conexión como establecida
-   y responde con **`STATE`**.
+2. El presentador comprueba `appVersion`; si coincide, comprueba además que el remoto sea el
+   **vinculado** (ver abajo). Si lo es, marca la conexión como establecida y responde con
+   **`STATE`**.
 3. El remoto da la conexión por establecida al recibir un `STATE` **válido**.
 4. Si en **8 s** (`handshakeTimeoutMillis`) no se completa, se cierra con estado `ERROR`.
 5. Una vez conectado, cada **5 s** se envía `PING` y el otro lado responde `PONG`. Un fallo
@@ -70,6 +71,12 @@ Un mensaje en sentido contrario al de la tabla se ignora. Hasta que la conexión
    espera («Reconexión en espera…») y reintenta al encenderlo. El presentador no reconecta:
    vuelve a escuchar en el servidor RFCOMM (reintento cada 1,2 s tras un error).
 7. `HELLO` con una `appVersion` distinta se ignora y la conexión termina por tiempo de espera.
+8. **Remoto vinculado** (solo presentador): la dirección Bluetooth del primer remoto que
+   saluda queda guardada (`TrustedRemoteStore`, `SharedPreferences` `adoro_trust`). Cualquier
+   otro dispositivo que salude después se rechaza: el presentador cierra el enlace sin enviar
+   `STATE` y avisa en la portada (como mucho una vez por minuto). El protocolo no cambia: el
+   remoto rechazado solo ve que la conexión se corta. Se desvincula con Ajustes → **Olvidar
+   remoto**. Sin dirección (bucle local de la autoprueba) no se comprueba nada.
 
 ## Estado (`STATE`)
 

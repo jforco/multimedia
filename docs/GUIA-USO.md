@@ -11,7 +11,9 @@ Para quien maneja la proyección durante el culto. No hace falta internet.
    El rol se puede cambiar en **Ajustes → Rol de este teléfono**.
 3. Pasa la guía de bienvenida (se puede volver a verla en **Ajustes → Ver la guía de inicio**).
 4. Concede el permiso de **Bluetooth** cuando lo pida (si lo negaste, la portada ofrece
-   «Ir a ajustes»).
+   «Ir a ajustes»). En el **presentador**, Android 13 o superior pide además permitir las
+   **notificaciones**, una sola vez: sirve para mostrar el aviso «Adoro está listo para
+   proyectar» mientras la app protege la conexión en segundo plano. Si lo niegas, todo funciona igual.
 
 ## 2. Conectar el proyector
 
@@ -63,6 +65,10 @@ La pantalla del teléfono **no se apaga** mientras hay algo proyectado.
    **Emparejar** junto al presentador (o hazlo desde los ajustes de Bluetooth del sistema).
 3. Vuelve a Adoro en los dos teléfonos y pulsa **Conectar** en el remoto.
 
+El primer remoto que se conecta queda **vinculado** al presentador: después, ese presentador
+solo acepta a ese teléfono. Si cambias de remoto, en el presentador ve a **Ajustes → Remoto
+vinculado → Olvidar remoto** y conecta el nuevo.
+
 Las siguientes veces basta con abrir Adoro en el presentador y, en el remoto, pulsar
 **Conectar** junto al presentador ya emparejado (el presentador espera la conexión; quien
 la inicia es el remoto). Con **Reconexión automática** (Ajustes → Control) el remoto vuelve
@@ -84,6 +90,7 @@ a conectar solo si se corta el enlace (por ejemplo, al salir del alcance).
 | Sección | Opciones |
 |---|---|
 | **Control** | Teclas de volumen, reconexión automática |
+| **Remoto vinculado** (solo presentador) | Qué teléfono puede controlarlo y **Olvidar remoto** |
 | **Proyector** | Formato detectado (4:3 o 16:9) y **Pantalla en reposo**: *Logo*, *Negra* o *Cerrar* |
 | **Tamaño de letra** | Normal, Grande, Extra grande (solo canciones) |
 | **Catálogo de canciones** | **Exportar catálogo** (JSON para otro teléfono) e **Importar catálogo** (actualiza por id y añade, no borra) |
@@ -116,8 +123,9 @@ el teléfono te dice el motivo.
 | «Salida de vídeo ocupada» | El sistema tiene la salida usada (espejo de pantalla, Samsung DeX…). Ciérralo |
 | «Proyector desconectado» (con algo proyectado) | Se soltó el cable o el adaptador; vuelve a conectarlo y comprueba que el aviso desaparece |
 | El remoto no encuentra al presentador | Bluetooth activo en ambos, permiso concedido, teléfonos emparejados, Adoro abierto en el presentador |
+| El remoto conecta y se corta enseguida | El presentador está vinculado a otro teléfono: en el presentador, Ajustes → **Olvidar remoto** (la portada avisa «Se rechazó la conexión de…») |
 | El remoto se desconecta | Acércate; con la reconexión automática vuelve solo («Reconectando… (intento N)») |
 | El PPTX se ve distinto al original | La app usa su propio renderizador de PPTX; no soporta todo. Una alternativa es exportarlo a PDF e importar el PDF |
-| Quiero comprobar que todo funciona sin segundo teléfono | Ajustes → Diagnóstico → **Probar conexión local** (12 pasos) y **Simular control remoto** |
+| Quiero comprobar que todo funciona sin segundo teléfono | Ajustes → Diagnóstico → **Probar conexión local** (11 pasos) y **Simular control remoto** |
 
 Más sobre hardware y qué se ha probado en [HARDWARE.md](HARDWARE.md).
